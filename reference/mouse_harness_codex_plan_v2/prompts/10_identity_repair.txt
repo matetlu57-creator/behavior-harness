@@ -1,0 +1,13 @@
+任务：根据视频/图像、七关键点和原始观测，修复当前片段的局部物理身份。
+请求信息：{{request_context_json}}
+证据清单：{{evidence_manifest_json}}
+原始观测与可展开分段：{{observation_units_json}}
+已有身份锚点：{{identity_anchors_json}}
+
+检查各观测在连续时间中的位置、体态、朝向、遮挡前后关系。旧track_id只作提示。
+每个unit是明确观测集合，允许在内部源帧处切分；不能因为unit名字相同就假设物理身份恒定。
+对可确定段返回assigned和局部正整数ID；无法确定返回unknown；多鼠合并框返回merged；重复检测返回duplicate及同帧主观测引用。
+不补造缺失检测，不改变真实坐标，不把高速逃窜自动解释成错误轨迹。
+本次保证当前scope及请求范围内身份；无需建立全视频永久身份。
+引用本次evidence_revision，并逐段列出支持证据。acknowledged_evidence_ids只能列本请求真实收到并已审查的媒体ID，不能确认尚未提供的其他包。若证据不足，仅请求最有帮助的前后帧、全景或清晰ROI。
+输出符合identity_result Schema的JSON。版本字段必须原样引用请求，不能自行生成已提交的identity_revision。

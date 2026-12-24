@@ -1,0 +1,44 @@
+{
+  "request_id": "req-demo-id-001",
+  "input_revision": "input-synthetic-demo-v1",
+  "identity_scope_id": "scope-synthetic-demo-01",
+  "base_identity_revision": null,
+  "evidence_revision": "evidence-synthetic-demo-v1",
+  "decision": "resolved",
+  "acknowledged_evidence_ids": [
+    "img-demo-001",
+    "img-demo-002",
+    "img-demo-003",
+    "img-demo-004"
+  ],
+  "assignments": [
+    {
+      "unit_id": "unit_demo_mouse_a",
+      "start_source_frame": 5197,
+      "end_source_frame_exclusive": 5237,
+      "status": "assigned",
+      "local_mouse_id": 1,
+      "duplicate_of_observation_id": null,
+      "evidence_ids": [
+        "img-demo-001",
+        "img-demo-004"
+      ],
+      "reason": "仅为模拟接口样例，不是实际模型结论。"
+    },
+    {
+      "unit_id": "unit_demo_mouse_b",
+      "start_source_frame": 5197,
+      "end_source_frame_exclusive": 5237,
+      "status": "assigned",
+      "local_mouse_id": 2,
+      "duplicate_of_observation_id": null,
+      "evidence_ids": [
+        "img-demo-001",
+        "img-demo-004"
+      ],
+      "reason": "仅为模拟接口样例，不是实际模型结论。"
+    }
+  ],
+  "evidence_requests": [],
+  "uncertainty_notes": []
+}

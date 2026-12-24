@@ -1,0 +1,253 @@
+{
+  "package": "mouse_harness_codex_plan_v2",
+  "version": "2.0",
+  "date": "2026-10-24",
+  "delivery_kind": "technical_specification_and_codex_implementation_package",
+  "software_implemented": false,
+  "paid_api_calls": 0,
+  "real_video_evaluation_performed": false,
+  "offline_spec_checks": {
+    "passed": 41,
+    "failed": 0
+  },
+  "report_render_pages_visually_reviewed": 20,
+  "future_application_acceptance_cases": 36,
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 160,
+      "sha256": "e6e6e10dfb9ee493557af33928f3967d40b9a7925fd80e4b0b84c3e6b2952cda"
+    },
+    {
+      "path": "CODEX_EXECUTION_PLAN.txt",
+      "bytes": 44221,
+      "sha256": "97ea901fd776951026ec19a96ec7fe39bf352f0e4f7308b0e287ee51c699bdf1"
+    },
+    {
+      "path": "CODEX_START_PROMPT.txt",
+      "bytes": 4590,
+      "sha256": "faf0c7546f58ea0352cb808ae369fd85f1a8d31b8e245f6c9a45509765492b9e"
+    },
+    {
+      "path": "START_HERE.txt",
+      "bytes": 1753,
+      "sha256": "94b0f479c63ac4346fd7d5e429db8cdeaf94481fdd38d20019facbe6a39d623b"
+    },
+    {
+      "path": "acceptance/ACCEPTANCE_CASES.json",
+      "bytes": 10213,
+      "sha256": "568e40d0651c7c600f926609a70f8e62ad0149784d23fcfb93cff910951cae84"
+    },
+    {
+      "path": "acceptance/IMPLEMENTATION_STATUS.template.json",
+      "bytes": 1333,
+      "sha256": "4718f0df7550ef6991d46a2ec42d507f304a3d33feef70386f4d63ceaa8fa861"
+    },
+    {
+      "path": "acceptance/SPEC_VALIDATION.json",
+      "bytes": 4016,
+      "sha256": "09f9ad38c95d226756afeefee9c1caf108c55d2f19580e30f838d3e40ed8ade1"
+    },
+    {
+      "path": "configs/behavior.template.json",
+      "bytes": 1409,
+      "sha256": "602fc24d5c2066537fcf738b76a6ba12df0c91a060fae2677ea21896d5d4a58d"
+    },
+    {
+      "path": "configs/budget_profile.json",
+      "bytes": 1722,
+      "sha256": "73b550e93b311589279a67d5260a114c9eee1b35ccd78938b344d494c5943764"
+    },
+    {
+      "path": "configs/export_profile.json",
+      "bytes": 2035,
+      "sha256": "f71fc841dc948ef1674040e4d04f5a3242ca6f8db2fcd43fcac4f91af8792c17"
+    },
+    {
+      "path": "configs/model_profile.json",
+      "bytes": 1227,
+      "sha256": "71f168eef59580491b5089c9b151819e6dc4bf1539256c7b711ac7184d6b3792"
+    },
+    {
+      "path": "configs/project.template.json",
+      "bytes": 1169,
+      "sha256": "f4cc2b1cd4fc791ee51b4bd811d546288062e010ac735dd2392dee1de3e5a0e1"
+    },
+    {
+      "path": "configs/sampling_profile.json",
+      "bytes": 1873,
+      "sha256": "3101c30c19204f88678e362984c6377b4241c35e2e34c4b4ffe37d3ec367b2e3"
+    },
+    {
+      "path": "contracts/SEMANTIC_VALIDATION.txt",
+      "bytes": 3440,
+      "sha256": "fe326c0da87d25a9d0a30827681cdbcb79c06ae8f9f23de7ea18367c18bcefca"
+    },
+    {
+      "path": "contracts/behavior_result.example.json",
+      "bytes": 1809,
+      "sha256": "f15af6fc4a572838698567eed35928a8ca0d5ece9923598c0565166991c729b2"
+    },
+    {
+      "path": "contracts/behavior_result.schema.json",
+      "bytes": 5338,
+      "sha256": "ac5521650cb8adebea2dc87a30dbd058663ea2c8c5b3312e4fce111b383d651a"
+    },
+    {
+      "path": "contracts/evidence_manifest.example.json",
+      "bytes": 2907,
+      "sha256": "5b5fa75a413ac17e2b64968556e3a8dec580421b222043a961d481dabfbf4c4e"
+    },
+    {
+      "path": "contracts/evidence_request.schema.json",
+      "bytes": 1151,
+      "sha256": "f09d6d03fab75f44da30bd4e0c2999a9df34811080de3c1754116b7bc8edd14d"
+    },
+    {
+      "path": "contracts/identity_ack.example.json",
+      "bytes": 610,
+      "sha256": "8b267665ba264dea497414c55e124fcfcc733d2814adac4b472c2c3b8abe220d"
+    },
+    {
+      "path": "contracts/identity_result.example.json",
+      "bytes": 1198,
+      "sha256": "f231561bc50f143359547b442124b4abbf5b5eac96237105945caa40bde6a502"
+    },
+    {
+      "path": "contracts/identity_result.schema.json",
+      "bytes": 3903,
+      "sha256": "6b240b6f260d8ba4d39a19816a3dbca88517258770839b7bd45a0da83b93924f"
+    },
+    {
+      "path": "contracts/observation_units.example.json",
+      "bytes": 13843,
+      "sha256": "b6779d2790bae54e254bfebbfe644f83473a576eeccf136e3baf99491aafbc83"
+    },
+    {
+      "path": "diagrams/architecture.mmd",
+      "bytes": 406,
+      "sha256": "ed1c7a0b43ae97360322c56855ceb0752feb2e014c1e08d1c6507dc0db8d6700"
+    },
+    {
+      "path": "diagrams/architecture.png",
+      "bytes": 172920,
+      "sha256": "7f714e4887e7435f6a0c5861095a4dce907b93864de5964f3b4ba2392231143a"
+    },
+    {
+      "path": "diagrams/architecture.svg",
+      "bytes": 6279,
+      "sha256": "2b4f14e10132b231ba564ddf1d41c30a95fde11fabd54bd23ce70ab913670d66"
+    },
+    {
+      "path": "diagrams/workflow.mmd",
+      "bytes": 660,
+      "sha256": "300b515352aef01d1a51fb72f8bcc7615293271e36ddf50bdac9a7d60cf83e8b"
+    },
+    {
+      "path": "diagrams/workflow.png",
+      "bytes": 212636,
+      "sha256": "ea7289c364e6abca341d258748f77b700e4596816fc9f2cb7c7371578e653fd7"
+    },
+    {
+      "path": "diagrams/workflow.svg",
+      "bytes": 9809,
+      "sha256": "6c75321a7f7cc77eb1f517a0e78aa3fe744b294f3ba7942b2802079672edb36b"
+    },
+    {
+      "path": "docs/IMPLEMENTATION_CONTRACTS.txt",
+      "bytes": 14908,
+      "sha256": "2d94076da0761fd196b698df1f01e54c4bf361319662075eff4e6461a299e1b0"
+    },
+    {
+      "path": "docs/OFFICIAL_SOURCES.txt",
+      "bytes": 1661,
+      "sha256": "3536b4f764e79c633008af3ac87d05751eddd8afe2fd59a8165fbc205c27af88"
+    },
+    {
+      "path": "docs/TECHNICAL_SPEC.txt",
+      "bytes": 38217,
+      "sha256": "03599b7f39c78b08ebe595ac71732c374389b0e87f5647a5c9c2f549e171385f"
+    },
+    {
+      "path": "docs/report_source.json",
+      "bytes": 51789,
+      "sha256": "f0798e275aa6ea68f87eecfd3ffac3febc798da60a0f3fd3ef87e9fc1612b22e"
+    },
+    {
+      "path": "fixtures/legacy_samples/README.txt",
+      "bytes": 109,
+      "sha256": "17e19ad8594318aee5b46d4efe4f1fb6aa63eb11d937b398a90551d60c914ef0"
+    },
+    {
+      "path": "fixtures/legacy_samples/annotation.json",
+      "bytes": 3,
+      "sha256": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+    },
+    {
+      "path": "fixtures/legacy_samples/metadata.json",
+      "bytes": 125,
+      "sha256": "02bdf5059a78052d727c13abaeba46318496668a4a996e3f6a4774a113e85933"
+    },
+    {
+      "path": "fixtures/legacy_samples/tracks.json",
+      "bytes": 5232,
+      "sha256": "cc2139a5e5ea5c1c4fe43c91389b23cec25a2254677852b12a9979ce76301cdd"
+    },
+    {
+      "path": "prompts/00_system.txt",
+      "bytes": 1041,
+      "sha256": "6c9d38aab929bdd4b6636c3c45d35e4f544b75f6004a8d7ba4f10416225ee601"
+    },
+    {
+      "path": "prompts/10_identity_repair.txt",
+      "bytes": 1272,
+      "sha256": "928d46329d3ae0faa66afa7018355188618abd6858f116cf655b0ec3a270a0c9"
+    },
+    {
+      "path": "prompts/20_identity_review.txt",
+      "bytes": 935,
+      "sha256": "d5b58b76e09a4df562aaab57f3a3598c404d09356270497340aba3733d3ca949"
+    },
+    {
+      "path": "prompts/30_behavior_detect.txt",
+      "bytes": 1220,
+      "sha256": "b32b2fc492f3defb1020c66713d536556297a9a7eec07895a8a689b671176d8e"
+    },
+    {
+      "path": "prompts/40_event_refine.txt",
+      "bytes": 996,
+      "sha256": "0c6e453e869f5ca01a32a7e23cd6aa352f735db50768bbf0ca180729197006c4"
+    },
+    {
+      "path": "prompts/PROMPT_VARIABLES.json",
+      "bytes": 1325,
+      "sha256": "2f1a6da8dae0ace5d8b07d85b920e6414ad1c35f2610a80dcfdc6b8f705cd529"
+    },
+    {
+      "path": "tools/validate_spec.py",
+      "bytes": 22093,
+      "sha256": "497b75d4b4967897601b7fe2efa3ee433a8cfc913b407615371a2716d141a823"
+    },
+    {
+      "path": "workflows/default.workflow.json",
+      "bytes": 8821,
+      "sha256": "3000db483e6d34655a2d6b9a3f28b59487e68cba7d4b91edb66545380426932a"
+    },
+    {
+      "path": "workflows/node_registry.json",
+      "bytes": 5648,
+      "sha256": "033fa344ad58bec163d8206cd13039cac31db7cbef9d5b7eacb3e953bc49a5ad"
+    },
+    {
+      "path": "技术方案报告.docx",
+      "bytes": 224641,
+      "sha256": "e15e6fa08f9f5c9854a3595f5602abc95c5b861a0c595f1114bd2798c295c7af"
+    },
+    {
+      "path": "新手操作指南.txt",
+      "bytes": 4013,
+      "sha256": "0d3e5f3d037ce6c893de9653b3a1ed9449b01ab962f8dd5b44413315712d4c65"
+    }
+  ],
+  "sample_origin": "synthetic offline fixture, no research data"
+}

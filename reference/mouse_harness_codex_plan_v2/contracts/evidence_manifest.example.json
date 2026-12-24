@@ -1,0 +1,125 @@
+{
+  "schema_version": "2.0",
+  "example_only": true,
+  "media_files_included": false,
+  "source_video_id": "synthetic_source_for_contract_demo",
+  "input_revision": "input-synthetic-demo-v1",
+  "identity_scope_id": "scope-synthetic-demo-01",
+  "evidence_revision": "evidence-synthetic-demo-v1",
+  "manifest_hash": "example_hash_to_be_computed_from_canonical_manifest",
+  "source_range": {
+    "start_frame": 5197,
+    "end_frame_exclusive": 5237
+  },
+  "items": [
+    {
+      "evidence_id": "img-demo-001",
+      "media_kind": "image",
+      "provider_input_index": 0,
+      "source_frame": 5197,
+      "source_pts_s": 173.1621761884904,
+      "parent_clip_frame": 19,
+      "input_clip_frame": 0,
+      "roi_xywh": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "resize_scale_xy": [
+        0.5,
+        0.5
+      ],
+      "padding_ltrb": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifact_path": "missing_demo_media/frame_5197.png",
+      "artifact_sha256": null
+    },
+    {
+      "evidence_id": "img-demo-002",
+      "media_kind": "image",
+      "provider_input_index": 1,
+      "source_frame": 5200,
+      "source_pts_s": 173.26213511259382,
+      "parent_clip_frame": 22,
+      "input_clip_frame": 3,
+      "roi_xywh": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "resize_scale_xy": [
+        0.5,
+        0.5
+      ],
+      "padding_ltrb": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifact_path": "missing_demo_media/frame_5200.png",
+      "artifact_sha256": null
+    },
+    {
+      "evidence_id": "img-demo-003",
+      "media_kind": "image",
+      "provider_input_index": 2,
+      "source_frame": 5212,
+      "source_pts_s": 173.6619708090075,
+      "parent_clip_frame": 34,
+      "input_clip_frame": 15,
+      "roi_xywh": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "resize_scale_xy": [
+        0.5,
+        0.5
+      ],
+      "padding_ltrb": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifact_path": "missing_demo_media/frame_5212.png",
+      "artifact_sha256": null
+    },
+    {
+      "evidence_id": "img-demo-004",
+      "media_kind": "image",
+      "provider_input_index": 3,
+      "source_frame": 5236,
+      "source_pts_s": 174.46164220183485,
+      "parent_clip_frame": 58,
+      "input_clip_frame": 39,
+      "roi_xywh": [
+        0,
+        0,
+        1920,
+        1080
+      ],
+      "resize_scale_xy": [
+        0.5,
+        0.5
+      ],
+      "padding_ltrb": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "artifact_path": "missing_demo_media/frame_5236.png",
+      "artifact_sha256": null
+    }
+  ],
+  "notes": "本组合同示例是同一套合成输入，仅演示字段引用与坐标换算，不是legacy_samples的身份/行为结论。媒体文件未提供，不能作为真实模型输入。实际请求使用真实解码PTS与内容hash。"
+}

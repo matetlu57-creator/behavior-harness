@@ -1,0 +1,36 @@
+{
+  "schema_version": "2.0",
+  "behavior_id": "Attack",
+  "display_name": "攻击",
+  "definition_status": "example_requires_user_definition_review",
+  "definition": "存在可见的攻击性突进或攻击接触，并结合被作用个体的反应与交互过程判断。",
+  "required_evidence": [
+    "观察主动方和受体的连续交互过程",
+    "区分攻击与快速接近、嗅探接触或非攻击性追逐"
+  ],
+  "exclusions": [
+    "仅距离近不能确认攻击",
+    "仅速度快不能确认攻击",
+    "仅检测框消失不能确认攻击"
+  ],
+  "onset_rule": "第一个有足够可见证据支持本行为发生的位置；看不清时给出不确定区间并请求补帧。",
+  "offset_rule": "攻击动作结束并转入非攻击互动的位置；瞬间中断是否合并依照本行为定义。",
+  "min_duration_s": null,
+  "merge_gap_s": null,
+  "context_before_s": 2,
+  "context_after_s": 2,
+  "roles": [
+    {
+      "role_key": "actor",
+      "role_name": "Attacker"
+    },
+    {
+      "role_key": "recipient",
+      "role_name": "Attacked"
+    }
+  ],
+  "role_key_binding": "map_to_existing_behavior_registry_before_legacy_export",
+  "uncertain_policy": "request_evidence_or_unresolved",
+  "scope": "all_relevant_participants",
+  "notes": "示例不宣称生物学判据已验证；用户在中文界面填写正式定义。null 不是零时长，应按未设定处理。"
+}

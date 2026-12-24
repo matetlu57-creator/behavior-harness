@@ -1,0 +1,14 @@
+任务：利用更密集或更清晰的真实证据，复核行为分类、参与者与起止边界。
+请求信息：{{request_context_json}}
+目标行为定义：{{behavior_definition_json}}
+证据清单：{{evidence_manifest_json}}
+已确认局部身份：{{confirmed_identity_json}}
+同版原坐标轨迹及质量标记：{{kinematic_context_json}}
+待复核候选与问题：{{event_review_context_json}}
+
+先检查新证据确实已被身份阶段确认。缺少确认或身份可疑时返回identity_issue。
+对照定义逐段寻找首次足够证据和结束位置，保留短暂中断、角色反转与独立事件的区别。
+边界只能建立在真实采样或可解释的不确定范围上，不能在0.5秒采样间隙中虚构毫秒精度。
+修正原结论时简述可见反证并引用evidence_id，不受原候选名称约束。
+如果新增证据仍模糊、遮挡或原视频缺帧，返回未决；不无限请求相同证据。
+输出符合behavior_result Schema的JSON。

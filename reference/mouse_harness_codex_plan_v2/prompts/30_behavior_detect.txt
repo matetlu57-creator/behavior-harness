@@ -1,0 +1,14 @@
+任务：只寻找当前指定的目标行为类别，并确定事件参与者与范围。
+请求信息：{{request_context_json}}
+目标行为定义：{{behavior_definition_json}}
+证据清单：{{evidence_manifest_json}}
+已确认局部身份与有效证据确认：{{confirmed_identity_json}}
+原坐标轨迹及质量标记：{{kinematic_context_json}}
+
+依据用户定义中的必要证据、排除条件、起止条件及前后文要求，检查所有相关小鼠/鼠对/群体。
+只能使用已确认局部ID。若发生身份疑点返回identity_issue，不在本阶段悄悄修ID。
+对每个候选给出行为ID、参与者及角色、半开源帧范围、边界不确定范围与证据引用。
+应用当前目标行为定义中的混淆类别与排除条件；不能把单一几何特征或检测缺失直接替代所需的可见行为证据。
+对短动作保留候选，不因未满5秒删除；长行为需要足够上下文，不能把5秒展示当作总持续时间。
+证据不足时返回needs_evidence及具体范围和原因。未观测到只描述当前策略的证据范围，不把未处理区域当阴性。
+输出符合behavior_result Schema的JSON，不输出human_confirmed等人审状态。

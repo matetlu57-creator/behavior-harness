@@ -1,0 +1,5 @@
+[checks]
+repository = ".venv/Scripts/python scripts/validate_repository.py"
+python = ".venv/Scripts/python -m ruff check src tests scripts"
+tests = ".venv/Scripts/python -m pytest -q"
+frontend = "pnpm --dir frontend build"

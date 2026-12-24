@@ -1,0 +1,32 @@
+小鼠行为 Harness 方案包
+版本 2.0  日期 2026-10-24
+
+这是什么
+这是一套交给 Codex 开发软件的完整规格和模板。当前不是已经安装好的小鼠识别软件。
+你不需要理解 Python、SDK、JSON 或 LangGraph 源码。
+
+你现在只做三步
+1. 解压整个方案包到一个新文件夹。
+2. 在 Codex 中打开这个文件夹，或把整个文件夹作为项目上下文。
+3. 复制 CODEX_START_PROMPT.txt 的全部内容发给 Codex。
+
+Codex 应完成
+安装独立环境，开发中文操作界面，接入你的模型 API，实现身份修复、动态采样、行为判断与导出。
+它必须按 CODEX_EXECUTION_PLAN.txt 分阶段实际开发和验证，不能只给你另一份计划。
+
+软件完成后你的日常操作
+首次填 API Key、选择视频与推理文件、设置费用上限。
+之后主要在中文界面调提示词和搭工作流；可先跑短样本对比，再跑长视频。
+出现错误时点“导出诊断包”，交给 Codex 修复，不要求你手动改代码。
+
+优先阅读
+给你看：新手操作指南.txt、技术方案报告.docx。
+给 Codex 看：CODEX_START_PROMPT.txt、docs/TECHNICAL_SPEC.txt、CODEX_EXECUTION_PLAN.txt。
+配置和数据契约：configs、workflows、contracts、prompts。
+已有三份 JSON 结构样例：fixtures/legacy_samples。
+
+真实情况
+包内样例没有对应 clip.mp4；不能因此声称视频已播放、已裁剪或模型已识别正确。
+没有填入 API Key，默认 live_enabled=false；离线检查不会产生模型费用。
+旧消费者的自动审核状态字段仍待 Codex 核验；系统可先做内部分析，不伪造人工确认。
+tools/validate_spec.py 仅检查方案与样例的一致性，不是识别程序。

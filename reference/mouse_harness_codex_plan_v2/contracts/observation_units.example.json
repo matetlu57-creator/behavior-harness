@@ -1,0 +1,584 @@
+{
+  "example_only": true,
+  "input_revision": "input-synthetic-demo-v1",
+  "identity_scope_id": "scope-synthetic-demo-01",
+  "units": [
+    {
+      "unit_id": "unit_demo_mouse_a",
+      "observation_ids": [
+        "obs-demo-a-5197",
+        "obs-demo-a-5198",
+        "obs-demo-a-5199",
+        "obs-demo-a-5200",
+        "obs-demo-a-5201",
+        "obs-demo-a-5202",
+        "obs-demo-a-5203",
+        "obs-demo-a-5204",
+        "obs-demo-a-5205",
+        "obs-demo-a-5206",
+        "obs-demo-a-5207",
+        "obs-demo-a-5208",
+        "obs-demo-a-5209",
+        "obs-demo-a-5210",
+        "obs-demo-a-5211",
+        "obs-demo-a-5212",
+        "obs-demo-a-5213",
+        "obs-demo-a-5214",
+        "obs-demo-a-5215",
+        "obs-demo-a-5216",
+        "obs-demo-a-5217",
+        "obs-demo-a-5218",
+        "obs-demo-a-5219",
+        "obs-demo-a-5220",
+        "obs-demo-a-5221",
+        "obs-demo-a-5222",
+        "obs-demo-a-5223",
+        "obs-demo-a-5224",
+        "obs-demo-a-5225",
+        "obs-demo-a-5226",
+        "obs-demo-a-5227",
+        "obs-demo-a-5228",
+        "obs-demo-a-5229",
+        "obs-demo-a-5230",
+        "obs-demo-a-5231",
+        "obs-demo-a-5232",
+        "obs-demo-a-5233",
+        "obs-demo-a-5234",
+        "obs-demo-a-5235",
+        "obs-demo-a-5236"
+      ],
+      "start_source_frame": 5197,
+      "end_source_frame_exclusive": 5237
+    },
+    {
+      "unit_id": "unit_demo_mouse_b",
+      "observation_ids": [
+        "obs-demo-b-5197",
+        "obs-demo-b-5198",
+        "obs-demo-b-5199",
+        "obs-demo-b-5200",
+        "obs-demo-b-5201",
+        "obs-demo-b-5202",
+        "obs-demo-b-5203",
+        "obs-demo-b-5204",
+        "obs-demo-b-5205",
+        "obs-demo-b-5206",
+        "obs-demo-b-5207",
+        "obs-demo-b-5208",
+        "obs-demo-b-5209",
+        "obs-demo-b-5210",
+        "obs-demo-b-5211",
+        "obs-demo-b-5212",
+        "obs-demo-b-5213",
+        "obs-demo-b-5214",
+        "obs-demo-b-5215",
+        "obs-demo-b-5216",
+        "obs-demo-b-5217",
+        "obs-demo-b-5218",
+        "obs-demo-b-5219",
+        "obs-demo-b-5220",
+        "obs-demo-b-5221",
+        "obs-demo-b-5222",
+        "obs-demo-b-5223",
+        "obs-demo-b-5224",
+        "obs-demo-b-5225",
+        "obs-demo-b-5226",
+        "obs-demo-b-5227",
+        "obs-demo-b-5228",
+        "obs-demo-b-5229",
+        "obs-demo-b-5230",
+        "obs-demo-b-5231",
+        "obs-demo-b-5232",
+        "obs-demo-b-5233",
+        "obs-demo-b-5234",
+        "obs-demo-b-5235",
+        "obs-demo-b-5236"
+      ],
+      "start_source_frame": 5197,
+      "end_source_frame_exclusive": 5237
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "obs-demo-a-5197",
+      "source_frame": 5197,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5198",
+      "source_frame": 5198,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5199",
+      "source_frame": 5199,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5200",
+      "source_frame": 5200,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5201",
+      "source_frame": 5201,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5202",
+      "source_frame": 5202,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5203",
+      "source_frame": 5203,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5204",
+      "source_frame": 5204,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5205",
+      "source_frame": 5205,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5206",
+      "source_frame": 5206,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5207",
+      "source_frame": 5207,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5208",
+      "source_frame": 5208,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5209",
+      "source_frame": 5209,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5210",
+      "source_frame": 5210,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5211",
+      "source_frame": 5211,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5212",
+      "source_frame": 5212,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5213",
+      "source_frame": 5213,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5214",
+      "source_frame": 5214,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5215",
+      "source_frame": 5215,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5216",
+      "source_frame": 5216,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5217",
+      "source_frame": 5217,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5218",
+      "source_frame": 5218,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5219",
+      "source_frame": 5219,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5220",
+      "source_frame": 5220,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5221",
+      "source_frame": 5221,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5222",
+      "source_frame": 5222,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5223",
+      "source_frame": 5223,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5224",
+      "source_frame": 5224,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5225",
+      "source_frame": 5225,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5226",
+      "source_frame": 5226,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5227",
+      "source_frame": 5227,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5228",
+      "source_frame": 5228,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5229",
+      "source_frame": 5229,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5230",
+      "source_frame": 5230,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5231",
+      "source_frame": 5231,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5232",
+      "source_frame": 5232,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5233",
+      "source_frame": 5233,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5234",
+      "source_frame": 5234,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5235",
+      "source_frame": 5235,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-a-5236",
+      "source_frame": 5236,
+      "detection_index": 0,
+      "raw_track_id": 100
+    },
+    {
+      "observation_id": "obs-demo-b-5197",
+      "source_frame": 5197,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5198",
+      "source_frame": 5198,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5199",
+      "source_frame": 5199,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5200",
+      "source_frame": 5200,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5201",
+      "source_frame": 5201,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5202",
+      "source_frame": 5202,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5203",
+      "source_frame": 5203,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5204",
+      "source_frame": 5204,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5205",
+      "source_frame": 5205,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5206",
+      "source_frame": 5206,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5207",
+      "source_frame": 5207,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5208",
+      "source_frame": 5208,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5209",
+      "source_frame": 5209,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5210",
+      "source_frame": 5210,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5211",
+      "source_frame": 5211,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5212",
+      "source_frame": 5212,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5213",
+      "source_frame": 5213,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5214",
+      "source_frame": 5214,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5215",
+      "source_frame": 5215,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5216",
+      "source_frame": 5216,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5217",
+      "source_frame": 5217,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5218",
+      "source_frame": 5218,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5219",
+      "source_frame": 5219,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5220",
+      "source_frame": 5220,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5221",
+      "source_frame": 5221,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5222",
+      "source_frame": 5222,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5223",
+      "source_frame": 5223,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5224",
+      "source_frame": 5224,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5225",
+      "source_frame": 5225,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5226",
+      "source_frame": 5226,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5227",
+      "source_frame": 5227,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5228",
+      "source_frame": 5228,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5229",
+      "source_frame": 5229,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5230",
+      "source_frame": 5230,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5231",
+      "source_frame": 5231,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5232",
+      "source_frame": 5232,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5233",
+      "source_frame": 5233,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5234",
+      "source_frame": 5234,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5235",
+      "source_frame": 5235,
+      "detection_index": 1,
+      "raw_track_id": 200
+    },
+    {
+      "observation_id": "obs-demo-b-5236",
+      "source_frame": 5236,
+      "detection_index": 1,
+      "raw_track_id": 200
+    }
+  ],
+  "notes": "仅包含用于检查引用的合成观测索引，没有实际画面或姿态坐标。不可用于真实推理或声明物理身份正确。"
+}

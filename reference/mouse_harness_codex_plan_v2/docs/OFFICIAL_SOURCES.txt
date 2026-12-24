@@ -1,0 +1,49 @@
+核验日期 2026-10-24
+
+[R01] LangGraph overview
+https://docs.langchain.com/oss/python/langgraph/overview
+有状态工作流运行时与直接客户端接入。
+
+[R02] LangGraph persistence
+https://docs.langchain.com/oss/python/langgraph/persistence
+检查点与应用状态持久化；内存存储不能跨重启恢复。
+
+[R03] React Flow documentation
+https://reactflow.dev/learn
+节点、连线、保存恢复与前端图编辑能力。
+
+[R04] Gemini Interactions API overview
+https://ai.google.dev/gemini-api/docs/interactions-overview
+当前接口定位、GA 状态与 generateContent 支持说明。
+
+[R05] Google Gen AI Python SDK
+https://github.com/googleapis/python-genai
+原生客户端、自动工具调用与自动续写配置。
+
+[R06] GenerateContent VideoMetadata reference
+https://ai.google.dev/api/generate-content#VideoMetadata
+静态视频时间截取与 fps 范围。
+
+[R07] Gemini structured outputs
+https://ai.google.dev/gemini-api/docs/structured-output
+JSON Schema 子集与应用层语义校验。
+
+[R08] Gemini video understanding
+https://ai.google.dev/gemini-api/docs/video-understanding
+视频输入、STATIC/AGENTIC、连续交互上下文。
+
+[R09] Gemini API pricing
+https://ai.google.dev/gemini-api/docs/pricing
+模型价格快照与计费类别；启用时需重新核对。
+
+[R10] FastAPI deployment
+https://fastapi.tiangolo.com/deployment/manually/
+服务运行与进程部署基础。
+
+[R11] Gemini token counting
+https://ai.google.dev/gemini-api/docs/tokens
+输入 token 预估与响应使用量。
+
+[R12] FFmpeg filters trim
+https://ffmpeg.org/ffmpeg-filters.html#trim
+时间与帧范围裁剪、时间戳处理基础。

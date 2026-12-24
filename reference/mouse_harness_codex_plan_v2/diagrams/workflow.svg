@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1820" viewBox="0 0 1500 1820">
+<rect width="100%" height="100%" fill="white"/>
+<text x="750" y="48" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="41" fill="#152D43">身份先确认  按需补证  回原视频导出</text>
+<rect x="460" y="105" width="580" height="100" rx="18" fill="#EEF4F8" stroke="#AABBC7" stroke-width="3"/>
+<text x="750.0" y="155.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="34" fill="#152D43">导入视频与推理文件</text>
+<polyline points="750,205 750,250" fill="none" stroke="#536D80" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="750,250 743.4755169883315,236.49329346470984 756.5244830116685,236.49329346470984" fill="#536D80"/>
+<rect x="460" y="250" width="580" height="100" rx="18" fill="#EEF4F8" stroke="#AABBC7" stroke-width="3"/>
+<text x="750.0" y="300.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="32" fill="#152D43">建立原帧映射与证据版本</text>
+<polyline points="750,350 750,395" fill="none" stroke="#536D80" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="750,395 743.4755169883315,381.49329346470984 756.5244830116685,381.49329346470984" fill="#536D80"/>
+<rect x="460" y="395" width="580" height="110" rx="18" fill="#EEF4F8" stroke="#AABBC7" stroke-width="3"/>
+<text x="750.0" y="450.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="32" fill="#152D43">API 身份修复与结果校验</text>
+<polyline points="750,505 750,570" fill="none" stroke="#536D80" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="750,570 743.4755169883315,556.4932934647098 756.5244830116685,556.4932934647098" fill="#536D80"/>
+<text x="860" y="537" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#152D43">身份与证据均有效</text>
+<rect x="460" y="570" width="580" height="110" rx="18" fill="#EEF4F8" stroke="#AABBC7" stroke-width="3"/>
+<text x="750.0" y="625.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="30" fill="#152D43">API 目标行为判断与边界定位</text>
+<polyline points="750,680 750,730" fill="none" stroke="#536D80" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="750,730 743.4755169883315,716.4932934647098 756.5244830116685,716.4932934647098" fill="#536D80"/>
+<polygon points="750,730.0 1000.0,820 750,910.0 500.0,820" fill="#F5F1E8" stroke="#BDB49D" stroke-width="3"/>
+<text x="750" y="801.875" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" fill="#152D43">行为结果校验</text>
+<text x="750" y="838.125" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" fill="#152D43">由程序确定分支</text>
+<rect x="35" y="750" width="285" height="150" rx="18" fill="#EEF4F8" stroke="#AABBC7" stroke-width="3"/>
+<text x="177.5" y="805.425" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="27" fill="#152D43">按需补充证据</text>
+<text x="177.5" y="844.575" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="27" fill="#152D43">先复核新增身份</text>
+<polyline points="500,820 320,820" fill="none" stroke="#536D80" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="320,820 333.50670653529016,813.4755169883315 333.50670653529016,826.5244830116685" fill="#536D80"/>
+<text x="407" y="780" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#152D43">需要补证</text>
+<polyline points="175,750 175,450 460,450" fill="none" stroke="#536D80" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="460,450 446.49329346470984,456.52448301166845 446.49329346470984,443.47551698833155" fill="#536D80"/>
+<polyline points="750,910 750,1000" fill="none" stroke="#536D80" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="750,1000 743.4755169883315,986.4932934647098 756.5244830116685,986.4932934647098" fill="#536D80"/>
+<text x="850" y="950" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#152D43">已确认事件</text>
+<rect x="460" y="1000" width="580" height="135" rx="18" fill="#EEF4F8" stroke="#AABBC7" stroke-width="3"/>
+<text x="750.0" y="1046.475" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" fill="#152D43">规划五秒展示范围</text>
+<text x="750.0" y="1088.525" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" fill="#152D43">检查全范围身份与导出契约</text>
+<polyline points="460,1067 370,1067 370,895 320,895 320,850" fill="none" stroke="#536D80" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="320,850 326.52448301166845,863.5067065352902 313.47551698833155,863.5067065352902" fill="#536D80"/>
+<text x="300" y="1005" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#152D43">缺少身份证据</text>
+<rect x="1175" y="990" width="290" height="170" rx="18" fill="#F7EEE6" stroke="#AABBC7" stroke-width="3"/>
+<text x="1320.0" y="1035.85" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="27" fill="#152D43">保留待确认</text>
+<text x="1320.0" y="1075.0" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="27" fill="#152D43">预算不足或</text>
+<text x="1320.0" y="1114.15" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="27" fill="#152D43">契约尚未就绪</text>
+<polyline points="1040,1067 1175,1067" fill="none" stroke="#536D80" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="1175,1067 1161.49329346471,1073.5244830116685 1161.49329346471,1060.4755169883315" fill="#536D80"/>
+<polyline points="1000,820 1320,820 1320,990" fill="none" stroke="#536D80" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="1320,990 1313.4755169883315,976.4932934647098 1326.5244830116685,976.4932934647098" fill="#536D80"/>
+<text x="1320" y="776" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#152D43">未决</text>
+<polyline points="1040,450 1445,450 1445,960 1320,960 1320,990" fill="none" stroke="#536D80" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="1320,990 1313.4755169883315,976.4932934647098 1326.5244830116685,976.4932934647098" fill="#536D80"/>
+<text x="1285" y="407" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="25" fill="#152D43">身份仍不确定</text>
+<polyline points="750,1135 750,1215" fill="none" stroke="#536D80" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="750,1215 743.4755169883315,1201.49329346471 756.5244830116685,1201.49329346471" fill="#536D80"/>
+<rect x="460" y="1215" width="580" height="120" rx="18" fill="#EDF3E9" stroke="#AABBC7" stroke-width="3"/>
+<text x="750.0" y="1253.975" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" fill="#152D43">从原视频连续真实帧导出</text>
+<text x="750.0" y="1296.025" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="29" fill="#152D43">视频与三份 JSON 一致性验证</text>
+<polyline points="750,1335 750,1440" fill="none" stroke="#536D80" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="750,1440 743.4755169883315,1426.49329346471 756.5244830116685,1426.49329346471" fill="#536D80"/>
+<rect x="460" y="1440" width="580" height="120" rx="18" fill="#EEF4F8" stroke="#AABBC7" stroke-width="3"/>
+<text x="750.0" y="1478.25" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="30" fill="#152D43">保存事件与覆盖状态</text>
+<text x="750.0" y="1521.75" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="30" fill="#152D43">继续其他窗口或汇总</text>
+<polyline points="1000,820 1115,820 1115,1500 1040,1500" fill="none" stroke="#536D80" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="1040,1500 1053.50670653529,1493.4755169883315 1053.50670653529,1506.5244830116685" fill="#536D80"/>
+<text x="1120" y="1363" text-anchor="start" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="23" fill="#152D43">无事件或有限审查</text>
+<text x="750" y="1660" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="28" fill="#152D43">新增帧或新 ROI 都需身份确认，即使仍在原时间窗口内</text>
+<text x="750" y="1725" text-anchor="middle" dominant-baseline="central" font-family="Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="26" fill="#4D6472">图示主路径；分包、错误恢复与路由优先级以执行合同为准</text>
+</svg>

@@ -1,0 +1,41 @@
+# 0010 Gemini选择协议检查和恢复
+
+旧故障分支只能让Gemini从停止、GET和已结算前台重试中选一个，且不给失败请求结构，不能满足用户要求的自修复。保留LangGraph为唯一编排器，为新冻结计划提供三个无参数、只作用于当前失败回执的工具：inspect_failed_request、check_failed_protocol、read_failed_interaction。
+
+每次诊断为独立SDK文本请求。模型选择的检查结果以公开JSON进入下一诊断请求，不复制视频、thought或失败会话签名。LangGraph保存轮次和工具回执，恢复重启不重复付费请求。每个检查只执行一次；最多三个检查轮次及最终决定。模型决定前台续接或移除云端结构化格式，本地JSON/grounding/输出审核不放松。参数组合只是可检验假设，不在提示词中写成已确认根因。
+
+`diagnostic_prompt_isolation=separate_system_v1`只在新协议修复计划中冻结：共享视频系统排除fault_diagnose及protocol_repair正文，独立诊断按需读取各自正文。四个主业务阶段仍使用稳定一致的系统提示词。没有标记的旧快照不改变原请求，禁止在已发出的原生会话中途换system。
+
+无总预算的新计划可授权明确failed任务的协议恢复；旧未知费用不结为0，以失败哈希和实际Gemini决定逐笔关联。请求结果未知和终态失败不同，无回执/仍在运行不重发。每种协议调整不重复使用；修复无效由Gemini停止。旧计划采用原规则。
+
+SDK纯文本工具两轮真实探针已成功：background、typed text result和response_format组合并非必然失败。动态视频组合须用独立真实运行验证。工具、账本、重启和四文件输出以回归测试验证，软件通过不代表行为准确率已验收。
+
+真实视频续接回执发现另一处独立协议缺陷：GET steps含历史function_call/function_result及多个输出文本片段。旧适配器将已回答的历史工具重放为新调用，并可能拼接旧JSON。解析边界现在只输出requires_action中未被function_result回答的调用；文本取最后user_input/function_result之后的当前输出片段。原始回执和usage完整保留，附投射策略版本；不改写历史已保存的标准化响应。用实际完成回执离线重解析、两条失败先行回归及完整GET历史的SDK图流程验证。
+
+官方依据：[Interactions开发指南](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/interactions/developer-guide)、[函数调用](https://ai.google.dev/gemini-api/docs/function-calling)。
+
+真实工具回执触发 `Invalid function_response.response: field facts.events has an empty value`；独立纯文本探针也复现，非视频本身导致。新协议计划冻结 `json_tool_envelope_v2`，把原始工具JSON完整编码为单一非空`tool_result_json`字符串，模型解析后使用原字段。保留空数组、空对象、null、数值和call_id，不删字段或篡改业务事实。相同SDK纯文本真实往返验证模型能读回三种空值。原协议快照不迁移；诊断可选择`retry_tool_json_envelope`修复旧协议的明确失败，并保留已选择的其他运行参数。
+
+诊断检查也必须排除前次GET历史中已回答的function_call。真实失败的前次历史包含两笔已回答调用，旧检查将其误报为缺失；现只对同一个previous interaction收集历史回答，不会用不相关会话抵消真正缺失的结果。单元回归同时保留一个真实缺失项，防止简单清空告警。
+
+用户随后要求Codex退出运行中的指挥，把调试经验交给Gemini。沿用同一LangGraph中的独立Flash诊断分支：主Flash承担视频理解、行为发现、精查和导出；故障时另起纯文本Flash上下文，使用三个检查工具决定允许的恢复。无需常驻第二套编排器或每轮重复读取整视频。上述历史回执、空值传输、参数组合非通用根因、能力受工具约束和主诊断上下文隔离五项经验写入可编辑`protocol_repair`系统提示词。配置不可变：已开始任务继续其冻结版本，新的提示词发布只影响后续计划。
+
+真实运行还验证了主Gemini在收到时间边界审核反馈后自行修正595.47秒超过595.466666…秒视频尾部的问题。框架没有代改时间、放宽审核或伪造行为。此事实证明该次结构化反馈有效，不代表行为准确率或任意故障自愈已被证明。
+
+## completed 状态与尚未回答的客户端工具
+
+第26版实际回执包含`status=completed`、未回答的`read_source_metadata`，以及已完成的原生`processing_call/processing_result`，但没有最终模型正文。此前只在`requires_action`提取工具调用，误将它转成空结果并触发JSON纠正。`current_turn_unanswered_tools_v2`现在对completed和requires_action都保留未回答的客户端function_call；仍排除历史已回答调用，failed/cancelled中不执行工具。原生处理步骤和签名只保存在原始回执，不被当作客户端工具执行。
+
+回归覆盖该实际步骤顺序（工具调用位于最后user_input之前）、历史已回答调用、失败/取消状态，以及SDK+LangGraph完整历史模拟导出；核验每笔工具结果只返回一次，不因状态差异增加JSON纠正请求。旧归档不重写；实际回执只用于离线重解析。
+
+## 诊断 token 预检中断
+
+原诊断分支把countTokens的ConnectTimeout也捕获为最终诊断失败，完成了LangGraph节点；自动恢复又无条件跳过fault_diagnose。现在未派发诊断模型的TransportError保留节点检查点，并登记`agent_diagnosis.state=preflight_pending`。调度器仅对这种仍待执行的诊断使用既有同调用预检恢复，沿用最多两次续接；不能新建诊断账本、改变请求或重发主调用。
+
+如果先前主调用费用未知仍占有预留，只能凭现有`authorized_diagnostic`对原故障回执/轮次的冻结授权恢复此诊断自身的预检；诊断paid预留仍须为零，未派发、相同hash、相同checkpoint、无响应文件、未取消等原校验保持。连续预检失败达到上限后停止；诊断生成一旦已发出而结果未知，不自动重发。已经按旧代码结束的历史诊断不因为本补丁被自动恢复。
+
+## 结构化输出进度交回主模型
+
+实际输出将595.466666…秒的授权尾部写为595.46并声明has_more=false。此前校验报`ANALYSIS_PROGRESS_INVALID`，但输出纠正回路只接收JSON/一般grounding错误，模型根本没有收到反馈。现在复用原有回路，通过`ProgressConflict.feedback`提供精确范围、游标、原进度及失败项；保持原校验，不在本地修补输出。主Gemini沿同一服务端上下文修正，后续响应和费用独立保存。
+
+旧版已停止任务可由worker调用`resume_progress_validation`：要求已授权、原输入及证据哈希不变、费用已知、原响应完整且匹配哈希、同一发现检查点仍待执行、纠正次数尚有余额、无未处理范围冲突。先复用原响应触发反馈，再进入已有model_pending续接；不增加额外恢复状态机或重发原请求。恢复标记防止反复调度；取消、未知生成和损坏回执不派发。测试同时覆盖正常纠正、旧响应恢复、纠正耗尽、取消、损坏回执及未知结果。

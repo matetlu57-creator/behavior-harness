@@ -1,0 +1,59 @@
+{
+  "request_id": "req-demo-behavior-001",
+  "input_revision": "input-synthetic-demo-v1",
+  "identity_scope_id": "scope-synthetic-demo-01",
+  "identity_revision": "identity-demo-v1",
+  "evidence_revision": "evidence-synthetic-demo-v1",
+  "behavior_definition_version": "behavior-demo-v1",
+  "target_behavior_id": "Attack",
+  "decision": "events",
+  "coverage_status": "sufficient_for_requested_policy",
+  "events": [
+    {
+      "candidate_id": "event-demo-001",
+      "status": "provisional",
+      "behavior_id": "Attack",
+      "start_source_frame": 5200,
+      "end_source_frame_exclusive": 5206,
+      "onset_lower_source_frame": 5197,
+      "onset_upper_source_frame": 5200,
+      "offset_lower_source_frame": 5200,
+      "offset_upper_source_frame": 5212,
+      "participants": [
+        {
+          "local_mouse_id": 1,
+          "role_key": "actor",
+          "role_name": "Attacker"
+        },
+        {
+          "local_mouse_id": 2,
+          "role_key": "recipient",
+          "role_name": "Attacked"
+        }
+      ],
+      "evidence_ids": [
+        "img-demo-001",
+        "img-demo-002",
+        "img-demo-003"
+      ],
+      "confidence_label": "medium",
+      "visible_evidence_summary": "模拟响应，只测试处理链路。",
+      "confusable_behavior_notes": "需要更密集真实证据排除快速接近。"
+    }
+  ],
+  "evidence_requests": [
+    {
+      "request_kind": "increase_temporal_density",
+      "start_source_frame": 5197,
+      "end_source_frame_exclusive": 5213,
+      "desired_fps": 30,
+      "roi_id": null,
+      "reason": "模拟边界精查请求",
+      "expected_benefit": "补充真实源帧后区分瞬间动作",
+      "resume_stage": "refine"
+    }
+  ],
+  "uncertainty_notes": [
+    "本文件是合成fixture，不用于证明模型识别能力。"
+  ]
+}

@@ -1,0 +1,249 @@
+.batch-workspace {
+  border: 1px solid #dbe4e7;
+  background: #fff;
+  border-radius: 12px;
+  padding: 22px;
+  margin: 12px 0 24px;
+  color: #283f4d;
+  font-size: 14px;
+}
+.batch-workspace > header,
+.batch-toolbar,
+.batch-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.batch-workspace h2 {
+  font-size: 21px;
+  margin: 0 0 8px;
+}
+.batch-workspace h3 {
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+.batch-workspace p {
+  line-height: 1.7;
+  margin: 10px 0;
+}
+.batch-workspace button,
+.batch-file-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #ccdadd;
+  background: #fff;
+  color: #264b5b;
+  padding: 9px 12px;
+  min-height: 40px;
+  border-radius: 6px;
+  cursor: pointer;
+  font: inherit;
+}
+.batch-workspace button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.batch-workspace button:focus-visible,
+.batch-workspace input:focus-visible,
+.batch-workspace textarea:focus-visible,
+.batch-workspace select:focus-visible,
+.batch-file-button:focus-within {
+  outline: 2px solid #267c8c;
+  outline-offset: 2px;
+}
+.batch-workspace label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.7;
+}
+.batch-workspace input:not([type="checkbox"]):not([type="file"]),
+.batch-workspace select,
+.batch-workspace textarea {
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #cfdbdf;
+  border-radius: 6px;
+  padding: 8px;
+  color: inherit;
+  background: white;
+  font: inherit;
+}
+.batch-workspace input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  accent-color: #306f7e;
+}
+.batch-workspace .batch-wide-label {
+  display: flex;
+  align-items: stretch;
+  flex-direction: column;
+  margin: 14px 0;
+}
+.batch-wide-label textarea {
+  width: 100%;
+  resize: vertical;
+}
+.batch-tag {
+  border: 1px solid #dce6e8;
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+.batch-flow {
+  padding: 0;
+  margin: 22px 0;
+  list-style: none;
+  display: flex;
+  overflow-x: auto;
+  gap: 10px;
+}
+.batch-flow li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1;
+  min-width: 133px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.batch-flow li:not(:last-child)::after {
+  content: "→";
+  margin-left: auto;
+  color: #7b929c;
+}
+.batch-flow li span {
+  background: #eef4f5;
+  border: 1px solid #d7e3e6;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+.batch-boundary {
+  background: #f5f8f8;
+  border-left: 3px solid #8daab2;
+  padding: 10px 12px;
+}
+.batch-error {
+  color: #8f302c;
+  background: #fff3f1;
+  padding: 10px;
+  overflow-wrap: anywhere;
+}
+.batch-notice {
+  color: #2f6370;
+}
+.batch-toolbar {
+  justify-content: flex-start;
+  border-bottom: 1px solid #e4ebee;
+  padding-bottom: 18px;
+  margin-top: 20px;
+}
+.batch-toolbar label {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+.batch-section,
+.batch-results {
+  padding: 20px 0;
+  border-bottom: 1px solid #e4ebee;
+}
+.batch-actions {
+  justify-content: flex-start;
+  margin-top: 14px;
+}
+.batch-file-button {
+  position: relative;
+  overflow: hidden;
+}
+.batch-file-button input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+}
+.batch-file-button:has(input:disabled) {
+  opacity: 0.5;
+  cursor: default;
+}
+.batch-table-wrap {
+  overflow-x: auto;
+  margin: 14px 0;
+}
+.batch-workspace table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+.batch-workspace th,
+.batch-workspace td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #e4ebee;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.batch-workspace th {
+  background: #f5f8f9;
+  font-weight: 600;
+}
+.batch-hash {
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.batch-workspace summary {
+  cursor: pointer;
+  line-height: 1.8;
+  font-weight: 600;
+}
+.batch-results details {
+  border: 1px solid #e3e9ec;
+  border-radius: 6px;
+  padding: 12px;
+  margin: 12px 0;
+}
+.batch-clips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 16px 0 0;
+}
+.batch-clips article {
+  min-width: 0;
+}
+.batch-clips video {
+  display: block;
+  width: 100%;
+  height: 180px;
+  background: #202629;
+  margin: 10px 0;
+}
+.batch-confirm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 16px 0;
+}
+.batch-workspace footer {
+  font-size: 12px;
+}
+@media (max-width: 650px) {
+  .batch-workspace {
+    padding: 14px;
+  }
+  .batch-toolbar label {
+    width: 100%;
+  }
+}

@@ -1,0 +1,456 @@
+小鼠视频行为 API 应用——Codex 分阶段开发与验收执行计划
+
+一、执行对象与交付目标
+
+本文是交给 Codex 的开发指令，不是现成应用的使用说明。当前方案包中的工作流、提示词与契约是开发输入。接手后须实现真实可运行的应用、界面、测试和启动包，不能以再次输出计划、伪代码、空按钮或模拟准确率结束。
+
+目标用户不写代码。首次使用只需按界面完成密钥配置、选择原视频与推理文件、选择目标行为、设置预算与导出策略。日后主要通过中文提示词编辑器和受约束的图工作流调整分析方法。不能要求用户手动编辑 Python、YAML、JSON schema、SQL 或前端源代码。
+
+固定技术路线：
+1. 本地中文 Web 界面：React + TypeScript + React Flow；Vite 用于开发与构建。
+2. Python FastAPI 控制面：提供项目、任务、提示词、工作流、复核与导出接口。
+3. 独立单 worker 执行 LangGraph。长任务不依赖浏览器存活，不在一个 HTTP 请求里跑完整个视频。
+4. SQLite 本地持久化。业务账本与 LangGraph checkpoint 库职责分离；后续服务器多 worker 部署时再迁移 PostgreSQL 等方案。
+5. 供应商适配层使用官方 google-genai SDK 的原生接口。业务节点不直接依赖 SDK 的具体字段，不把自定义 workflow.yaml 当作 Google API 配置。
+6. FFmpeg/PyAV 负责视频读取、帧时间索引、空间裁剪及精确导出。最终片段取自原视频的连续帧。
+7. 发布包携带预构建静态前端。Node.js 只在 Codex 构建时需要，普通运行不依赖 Node/Vite 开发服务器。
+8. Windows、Ubuntu 各提供安装/检查、启动、停止脚本。首次由 Codex 安装排错，之后用户通过启动脚本进入界面。
+
+本次范围是已有原视频、检测框、七关键点、轨迹及其文件之后的 API 行为分析。无需重新训练 YOLO；现有饮水、电击模块通过原接口使用并保持独立。若已有命令行 --model --video --output，必须保留其原有含义和调用兼容性；特别注意旧 --model 可能是 YOLO 权重，不能悄悄改成大模型名称。新增 API 分析入口可使用独立子命令。
+
+二、Codex 的执行原则
+
+1. 按 P0→P8 顺序推进。每阶段先读已有实现，补足缺失模块，执行本阶段验收；满足门槛后继续下一阶段，不在完成一份设计文档后停下。
+2. 检查用户提供工程的 AGENTS.md、现有入口、导入器、测试和配置。若是 git 工程，先查看工作区状态，隔离自己的修改；保留用户未提交内容。已有成熟模块尽量接入，避免同时保留多套相同功能的新旧实现。
+3. 核验官方文档、SDK 与当前 Python/Node 环境的实际兼容性后，写入版本锁文件。本文不猜具体版本号。禁止以无限制的最新依赖作为可复现交付。
+4. 本文给出的命令、测试文件名、接口名是需要实现的目标契约，不表示当前包中已经存在。Codex 可因现有工程结构调整内部路径，但须在开发映射表中明确对应，保持对外操作一致。
+5. 付费测试仅在用户已提供凭据并授权具体预算/范围后进行。不要自动启动半小时或一小时的付费推理；先用短范围验证。缺少凭据或真实视频时，完成全部不依赖它们的开发和离线验收，清楚标注在线/真实数据验证缺口。
+6. 不把未处理、未知、身份不确定、预算暂停、供应商错误记成“没有行为”。不能用模型自报置信度当实测准确率。
+7. 只记录模型的结构化判断、证据引用和必要的简短理由，不要求或保存其私有思维链。
+8. 所有按钮都要有真实后端动作、可查询状态和错误处理。未完成能力明确禁用并说明条件，不能用定时动画、假日志、硬编码成功提示冒充执行。
+
+三、建议工程结构
+
+以下作为新工程的基线；若并入现有仓库，先在 docs/development_mapping.md 写明等价路径：
+
+pyproject.toml
+uv.lock                         或经核验的同等完整 Python 锁文件
+.python-version                 与实际验证环境一致
+src/mouse_behavior_app/
+  __main__.py                   CLI 与 launcher 入口
+  api/                          FastAPI 路由、请求/响应模型、媒体接口
+  application/                  项目、任务、复核、导出用例
+  domain/                       身份、事件、范围、版本、预算规则
+  persistence/                  业务库、迁移、事务、审计、任务租约
+  workflow/                     LangGraph 定义、编译器、状态、恢复
+  providers/                    官方 SDK 适配器、mock、能力与 usage 归一化
+  media/                        解码索引、抽帧、ROI、坐标变换、导出
+  importers/                    现有 JSON/JSONL/CSV 等实际输入适配
+  exporters/                    三 JSON 兼容导出、profile、回读验证
+  prompts/                      提示词注册、变量校验、不可变版本
+  evaluation/                   人工标注导入和真实指标
+  launcher/                     进程管理、环境检查、浏览器打开
+frontend/
+  package.json
+  package-lock.json             或已选包管理器对应 lock，项目只选一套
+  src/
+  dist/                         构建后进入发布包
+config/                         默认模板和经验证的导出 profile
+prompts/                        用户可在界面编辑的初始模板
+tests/unit/
+tests/integration/
+tests/fixtures/                 真实样例只读副本、明确标记的合成 fixture
+tests/e2e/                      实际界面端到端测试
+scripts/                        平台安装、启动、停止、发布脚本
+docs/                           中文使用、部署、故障排查、架构与验收记录
+artifacts/                      开发过程测试报告、截图、录屏，不冒充识别数据
+
+运行数据与源码分离。每个项目具有自己的输入清单、媒体缓存、内部账本、请求响应、结果及导出目录。业务数据库建议位于应用数据目录 app.sqlite3，checkpoint 数据库为 checkpoints.sqlite3。大型视频、图片和逐帧轨迹用文件/索引存储，不塞进每次 graph state，也不传给前端整表渲染。
+
+四、跨阶段必须保持的系统不变量
+
+A. 一个任务对应一个目标行为类别，但可包含多只参与鼠和多次事件。
+B. 身份只要求在 identity_scope_id 覆盖的片段范围内连续；不做全片永久身份统一。共同组成一个片段的多个窗口需要共享或对齐身份锚点。
+C. 最小身份修复单位是 observation_id，不能用全视频 raw_track_id→new_id 字典覆盖所有跳变。原观测、修正补丁和最终归属分别保留。
+D. 新补帧、新 ROI、改变缩放/视野后引入的新观测，即使仍在相同时间范围，也必须检查已提交身份版本是否覆盖；不能只检查时间区间就跳过身份流程。
+E. 模型提出身份补丁；程序做引用、覆盖、唯一性、重叠一致性校验后提交身份版本。结构校验通过不代表真实身份百分之百正确。
+F. 行为结果绑定输入版本、提示词版本、工作流版本、证据版本、identity_revision。依赖改变使相应结果失效，不回写覆盖历史结果。
+G. 预算在每次模型调用前由后端原子预留。图形工作流、Prompt 或直接 HTTP 请求都不能绕过。
+H. 调用结果未知时保留预留费用并先查明状态，不盲目重新创建付费请求。不承诺第三方 API 无条件 exactly-once。
+I. 原视频 PTS、源帧号、裁剪/缩放/补边与 ID 映射必须可追溯。API 临时裁剪不等于最终视频裁剪。
+J. 事件真实范围、API 推理上下文、最终展示片段范围分开。5 秒展示和同类间隔只控制展示选择，不删除事件统计账本。
+K. 最终导出使用原视频连续帧，tracks 保留对应连续帧记录，空检测帧也保留，不编造缺失的坐标/骨架。
+L. 默认对最终 tracks 中保留的全部小鼠检查片段内身份覆盖，至少包括目标行为参与者、互动对象及前后补足画面。
+M. 自动导出 profile 未绑定时，仅挂起最终兼容导出；内部身份分析、事件识别、复核、mock、界面和其他开发仍可继续。
+N. 只有真实人工确认操作才生成相应 manual_review_id 与 human_confirmed。模型和 mock 都不能获得人工确认身份。
+
+P0：工程盘点、输入契约与开发基线
+
+依赖：用户提供的已有工程/旧方案包、三个 JSON 样例；不需要 API key 或视频。
+
+任务：
+1. 读取已有 README、入口、导入/导出代码、行为配置、schema、测试及旧 export_contract.yaml，列出可复用部分和缺失部分。
+2. 查找旧 CLI 的 --model、--video、--output 定义，记录参数真实语义。新增入口与旧入口建立兼容测试。
+3. 实际统计 annotation.json、metadata(1).json、tracks(1).json，不将记忆中的字段名或关键点顺序硬编码为事实。
+4. 检索旧消费者允许的 confidence/screening_status 枚举、manual_review_id 空值形式、role_key 来源，以及 annotation 子区间是否可回读。能从代码/测试确定的直接绑定，不能确定的记录为 unbound。
+5. 对用户现有单位标定进行检查：metadata、环境文件或场地标定是否提供像素到厘米映射。没有标定时不能将像素距离/速度标成 cm/cm·s^-1，也不能凭场景猜尺寸。行为可继续做视觉分析，但涉及物理阈值的证据须标明不可计算或需要标定。
+6. 核验依赖官方兼容性，建立隔离环境，生成 Python 与前端 lock 文件。不要污染用户现有 YOLO/Anaconda 环境。
+7. 创建实际源代码骨架、日志和异常基础设施；建立最小测试 runner，不编写恒为真或只复述实现的测试。
+
+需产出文件：
+- docs/inventory.md：现有入口、模块、依赖、输入缺口与复用决定。
+- docs/development_mapping.md：本文路径/命令与实际工程的对应。
+- docs/data_contract.md、docs/export_profile_binding.md。
+- config/export_profiles/*.json 或等价配置；明确 bound/unbound 状态和证据。
+- pyproject.toml、实际锁文件、frontend/package.json、前端锁文件。
+- tests/fixtures/legacy_sample/ 三份只读样例副本。
+- tests/unit/test_legacy_contract.py、test_cli_compatibility.py。
+
+可执行验收步骤：
+1. 运行环境管理器的 frozen 安装/同步命令，确保 lock 可复现。
+2. 运行：uv run --frozen pytest tests/unit/test_legacy_contract.py tests/unit/test_cli_compatibility.py -q。
+3. 实现并运行：uv run --frozen python -m mouse_behavior_app inspect --annotation <样例annotation.json> --metadata <样例metadata.json> --tracks <样例tracks.json> --json。
+4. 将结构化检查结果写入 artifacts/acceptance/P0_contract.json，核对下列真实值。
+
+样例固定验收事实：
+- annotation 顶层 9 字段；confidence 为字符串，不是 float。
+- metadata 顶层 schema_version、clip、tracks、pose、source、provenance。
+- tracks 根类型为数组，共 40 帧、356 条检测、9 个 ID。
+- frame 为 0..39；original_clip_frame 为 19..58；目标 232、256 在所有 40 帧出现。
+- keypoint_names 顺序为 nose,right_ear,left_ear,base_of_neck,left_hip,right_hip,base_of_tail。
+- source.start_frame=5197、end_frame=5236，两端包含；上一层片段起始帧为 5178。
+- clip.fps=30.012327832741974；40/fps 为片段时长，39/fps 为末帧起始时间。
+- source_clip_local_half_open=[19,59)；不能重复叠加 source.start_frame 和 original_clip_frame。
+- 缺 clip.mp4 的事实必须进入检查结果，不能推断视频实测通过。
+
+失败排查：
+- 出现总帧数 39/41：检查半开区间与包含终帧规则。
+- 耳朵位置对调：检查按输入 keypoint_names 解析，而非仅改字段名称。
+- 轨迹时间多加一次偏移：分别列出当前 clip、上级 clip、原录像三层坐标系。
+- AI profile 无法绑定：保留 unbound 与导出门禁，不删字段、不用 human_confirmed 顶替，也不停止后续开发。
+- 旧命令改变行为：增加适配入口或独立子命令，不覆盖旧参数语义。
+
+完成标准：真实样例可读且统计正确；未知项可机器读取地标识；基础测试通过；原 CLI 与范围外模块未被破坏；有真实代码和 lock，不只是目录清单。
+
+P1：控制面、持久账本、单 worker 与本地运行骨架
+
+依赖：P0。
+
+任务：
+1. 实现项目、任务、运行版本、调用、预算、复核、事件、导出和审计的业务数据模型与迁移。
+2. 实现 FastAPI 的项目/任务/状态接口，健康检查及结构化中文错误。耗时操作进入持久任务队列。
+3. 实现单 worker、任务领取/租约、心跳、崩溃后状态识别及同机重复启动保护。
+4. 业务库是任务、预算、调用和版本事实来源；checkpoint 库保存图执行进度与引用。不假设跨两个 SQLite 文件存在一个原子事务。
+5. 通过幂等业务操作与提交记录协调 checkpoint 重放：先查询已完成的调用/补丁提交，再决定是否执行，重复恢复不能重复增加身份版本或重复计费结算。
+6. SQLite 使用本地磁盘，短事务、适当 busy_timeout 和明确写入串行化。备份使用一致性备份方式，不在活跃写入中简单复制主 .db 文件后遗漏 WAL。
+7. 实现真实状态：queued、running、waiting_api、paused_budget、paused_review、paused_dependency、failed、cancelled、partial、completed 等，具体枚举统一由 domain 定义。
+8. 实现进度事件或轮询事件序号、日志脱敏、请求关联 ID。不要向前端泄露 API key。
+
+需产出文件：
+- src/mouse_behavior_app/api/、application/、persistence/、launcher/ 的可运行代码。
+- 数据库迁移与职责说明 docs/persistence_and_recovery.md。
+- tests/integration/test_job_persistence.py、test_worker_lease.py、test_business_idempotency.py。
+- 初版 doctor、serve、worker 命令。
+
+可执行验收步骤：
+1. 运行：uv run --frozen python -m mouse_behavior_app doctor --json。
+2. 启动 serve 与单 worker，调用健康接口；创建一个真实持久测试任务，取得 job_id。
+3. 重启 API 服务，确认任务不丢失；重启 worker，确认可恢复且不创建第二份同一逻辑提交。
+4. 同时启动第二个 worker，验证首版单 worker 约束或互斥租约有效。
+5. 运行：uv run --frozen pytest tests/integration/test_job_persistence.py tests/integration/test_worker_lease.py tests/integration/test_business_idempotency.py -q。
+
+失败排查：
+- HTTP 一直等待：查是否把重任务留在路由或 FastAPI BackgroundTasks 中而无持久 worker。
+- database is locked：检查长事务、并发写连接、网络文件系统及未释放游标。
+- 重启丢任务：检查是否用了内存队列/InMemorySaver 作为唯一持久状态。
+- 重启产生重复提交：查 logical_step_id、请求指纹、业务提交记录与恢复顺序。
+
+完成标准：服务和 worker 可独立启动；任务与业务记录跨重启持久；状态真实；尚无模型时也能执行确定性的测试任务；不宣称第三方付费请求 exactly-once。
+
+P2：文件导入、原始帧索引、证据准备与时间空间映射
+
+依赖：P0、P1；真实视频缺失时使用明确标记的合成 fixture 验证媒体功能。
+
+任务：
+1. 实现原视频、metadata、tracks、annotation 的导入和匹配检查。长 JSON 数组采用流式读取/索引，不将一小时全部轨迹一次装入内存。
+2. 冻结输入修订和来源清单。为每帧、每个检测生成稳定 observation_id；同一原 track_id 可跨帧拆分，原数据只读保留。
+3. 用解码帧的 PTS/时间基建立 source frame index。记录当前视频、上一层 clip、原录像的关系；VFR/非零起点不能仅按平均 fps 换算。
+4. 实现时间窗读取、指定原帧读取、固定 ROI/必要动态 ROI、缩放、补边、辅助观察标签和坐标子集输出。
+5. 每张显式送入 API 的图片保存 sample_id、input_revision、源帧、PTS、时间基、源秒数、ROI、变换与 observation 集合。
+6. 原生视频素材记录素材范围和时间变换；没有服务端逐帧返回时，不伪造“模型实际看过的逐帧清单”。需要可审计原帧证据时使用显式图片。
+7. 区分 crop_region：内部 API 临时 ROI 与最终输出固定裁剪分开。坐标变换必须覆盖框和七点，保持点置信度语义。
+8. 预览接口支持视频 Range/合适的播放方式及按源帧精确取图。浏览器近似 seek 之外有可靠逐帧定位路径。
+9. 建立按实际输入与参数计算的证据缓存；输入、ROI、采样策略或渲染标签变化应产生不同缓存键。
+
+需产出文件：
+- importers/ 与 media/ 实现；内部 evidence_manifest、observation_index 数据契约。
+- scripts/generate_test_media.py：生成明确标为合成、可重现的测试视频，仅验证几何/时间/工程流程。
+- tests/unit/test_coordinate_transform.py、test_frame_intervals.py。
+- tests/integration/test_media_index.py、test_evidence_mapping.py、test_streaming_import.py。
+- docs/input_mapping.md。
+
+可执行验收步骤：
+1. 生成 CFR、VFR、非零时间起点及两层裁剪的短 fixture；预期帧号/时间由 fixture 定义独立给出，不能用生产映射函数自己生成全部预期答案。
+2. 用 inspect 导入三个真实 JSON，缺视频结果显示 missing_video；补入实际对应视频后再标为媒体可验证。
+3. 抽取非等间隔样本并裁图，逐个回映原始帧与原坐标，验证误差范围和边界处理。
+4. 测试包含空 detections 的帧、缺检、相同 raw ID 重复/混合观测；保留问题状态，不静默丢弃。
+5. 运行：uv run --frozen pytest tests/unit/test_coordinate_transform.py tests/unit/test_frame_intervals.py tests/integration/test_media_index.py tests/integration/test_evidence_mapping.py tests/integration/test_streaming_import.py -q。
+6. 将素材清单、关键样本截图和校验结果保存 artifacts/acceptance/P2_media/。
+
+失败排查：
+- 边框/骨架错位：逐步检查原分辨率、裁剪原点、缩放和补边，不凭最终画面反复加偏置。
+- 帧号对不上：核对零基/一基、包含/半开、VFR 与源裁剪层级。
+- 长文件爆内存：移除全量 json.load/逐帧图片 list，改成流式索引和按窗读取。
+- 视频不能播放：先验证解码能力和容器编码；必要时生成注明为预览用途的代理视频，但导出仍回原始源。
+
+完成标准：真实 JSON 契约不变；所有显式采样图片可定位原视频；时间与坐标测试通过；缺少视频不会生成假的成功结果。
+
+P3：官方模型适配、mock、计费账本与有界调用
+
+依赖：P1、P2。
+
+任务：
+1. 实现统一 ModelProvider 接口和官方 google-genai 适配器，SDK 依赖局限于 providers 层。
+2. 按开发时核验的官方文档实现媒体输入、结构化输出、模型/端点能力检查、结果状态查询、usage 读取与错误归类；不得将旧版字段和新版端点随意混用。
+3. 显式区分图片输入、原生静态视频和可选 agentic 模式。严格预算默认使用能约束媒体范围和生成额度的模式；无法事前约束的导航模式不作为默认。
+4. 建立费率配置与生效时间、计价单位、来源、核验时间。计费分别计算媒体/文本输入、输出及官方定义的 thinking/tool 等项，按 SDK 实际 usage 避免重复累计细分字段。
+5. 每次调用原子预留输入估算与受支持的输出上限，检查已结算+在途预留+结果未知金额。剩余预算不足停止新派发。严格预算模式必须基于已核验计费规则构造保守调用费用上界；仅有经验估算时，界面只能称为估算预算，不能宣称美元硬上限。无法约束动态媒体/生成消耗的模式不得进入严格预算流程。
+6. 保存请求指纹、素材哈希、模型/配置、Prompt/Workflow/身份/证据版本、供应商 request/interaction ID、响应状态和原始 usage。
+7. 网络断开但请求可能已创建时，先利用供应商支持的查询/幂等能力核对；没有可验证能力时暂停并保持 unknown，不能盲目重试。
+8. 明确超时、429、5xx、鉴权失败、拒绝、响应截断、schema 不合法和业务语义不合法的状态；重试次数和退避有上限。
+9. 实现 mock provider，走真实队列/校验/预算接口，但返回明确模拟响应。演示项目独立，真实 API 费用为 0；模拟 token/耗时不得混入真实费用和指标。
+10. 密钥通过中文设置页交给服务端凭据层，不存前端 localStorage、不写入日志/导出/工作流。读取配置状态只返回已配置/未配置等信息。
+
+需产出文件：
+- providers/base.py、gemini.py、mock.py 或现有架构中的等价模块。
+- domain/budget.py、persistence/call_ledger.py、请求恢复服务。
+- config/pricing.*、docs/provider_capabilities.md、docs/cost_accounting.md。
+- tests/unit/test_budget_reservation.py、test_usage_normalization.py。
+- tests/integration/test_provider_errors.py、test_unknown_call_recovery.py、test_mock_isolation.py。
+
+可执行验收步骤：
+1. 没有 key 时创建 mock 任务，确认无外部模型请求、真实花费 0、状态与响应标记为 mock。
+2. 在独立自动测试中并发申请预算，验证合计预留不能越过额度。
+3. 注入“已发请求后断网”“收到响应但提交 checkpoint 前退出”“截断 JSON”“429”等故障，验证没有假成功或自动重复扣费。
+4. 改 Prompt、媒体、身份版本后请求指纹应变化；同版本已完成响应恢复时应复用，不能无故重新调用。
+5. 运行：uv run --frozen pytest tests/unit/test_budget_reservation.py tests/unit/test_usage_normalization.py tests/integration/test_provider_errors.py tests/integration/test_unknown_call_recovery.py tests/integration/test_mock_isolation.py -q。
+6. 仅在已有真实凭据与明确小额预算授权后，用一个短范围执行真实调用，保存供应商请求 ID 和实际 usage。否则记录“live 未验证”并继续开发。
+
+失败排查：
+- 预算超过上限：检查并发预留事务、unknown 调用、输入估算边界及 thinking 计价定义。
+- 费用翻倍：检查总 usage 与细分 usage 是否重复相加，重试是否错误抵扣。
+- 有 key 却始终失败：用已核验 SDK 版本的最小官方示例核对端点/权限/模型名；测试不能输出 key。
+- mock 被当真：检查项目模式、provider 标识、报告过滤和导出标识，不仅修改页面文案。
+
+完成标准：mock、预算、失败与恢复测试可重复通过；官方适配器是真实实现；真实连通性按实际情况标记 passed/blocked/unverified，不能伪造。
+
+P4：身份优先的 LangGraph、Prompt 版本与行为事件账本
+
+依赖：P0–P3。
+
+任务：
+1. 将旧自定义 workflow.yaml 编译/迁移为真正可执行的 LangGraph。明确它是应用自己的工作流定义，不是供应商官方格式。
+2. 实现输入索引→窗口规划→证据准备→身份提案→身份校验/复核→身份提交→目标行为识别→行为校验→补证/边界细化→导出规划的状态流。
+3. 身份语义由 API 判断，程序负责证据、约束、版本和补丁应用。速度/重叠/丢点可安排检查优先级，不能被偷换成未经验证的行为最终分类器。
+4. 身份结果按 observation_id 或可展开且允许拆分的明确成员集提出，处理 assigned、unknown、merged、duplicate、mixed_instance 等状态。不能复制一个合并检测作为两只鼠的完整坐标。
+5. 同帧唯一性、参与者引用、观测覆盖、跨窗重叠、局部 ID 池和补丁来源校验后原子提交 identity_revision；结构错误返回复核/补证。
+6. 行为输入只绑定当前已提交身份和实际使用观测。补取同时间范围的新帧、新 ROI 或新观测也重新检查覆盖；发现身份问题回身份分支。
+7. 行为输出包含目标类别、角色/参与者、证据锚点、可见起止与不确定范围。不得将一个窗口内“有行为”直接扩展为整个窗口都在发生。
+8. 保存完整事件账本、展示候选与覆盖账本；相邻事件合并、角色反转、短行为和边界规则来自版本化行为定义。
+9. 实现共享系统规则、身份修复、身份复核、行为识别、边界复核 Prompt 注册表。变量白名单、缺失检查、历史 diff、版本冻结和恢复不依赖手改文件。
+10. 有限补证循环必须受轮数、预算、可访问源范围约束；局部疑点可挂起并继续其他窗口，整体预算不足时停止新付费派发。
+11. 用持久 checkpoint 记录可恢复步骤，业务提交幂等；恢复已收到的响应先校验，不能直接重新调用。
+
+需产出文件：
+- workflow/state.py、compiler.py、nodes/、graph.py。
+- domain/identity.py、events.py、coverage.py、versions.py。
+- prompts 注册与完整可用初始提示词，不用 TODO 空模板。
+- contracts/internal/ 身份、行为、证据请求等严格契约。
+- tests/integration/test_identity_gate.py、test_same_time_new_evidence.py、test_revision_invalidation.py、test_bounded_refinement.py、test_graph_resume.py。
+- docs/workflow_semantics.md。
+
+可执行验收步骤：
+1. 用 mock 脚本分别提供“正确身份提案、漏 observation、同帧同 ID、混合骨架、身份未知、行为引用不存在 ID、边界超出素材”等响应，验证各自路由和错误。
+2. 在同一时间段新增 ROI/补帧，验证即使 start/end 未变仍被身份门禁拦截，直至相应观测得到处理。
+3. 修改一条身份归属，验证依赖事件进入失效状态，不自动改成仍有效或删除历史。
+4. 运行长于最大补证轮数的模拟需求，验证停止并明确 remaining_uncertainty。
+5. 在身份提交前后分别终止 worker 后恢复，检查身份修订号不重复增长、已完成调用不重复发出。
+6. 运行：uv run --frozen pytest tests/integration/test_identity_gate.py tests/integration/test_same_time_new_evidence.py tests/integration/test_revision_invalidation.py tests/integration/test_bounded_refinement.py tests/integration/test_graph_resume.py -q。
+
+失败排查：
+- 相同 raw ID 被跨全片统一：移除全局字典捷径，检查 observation 级别归属。
+- 新 ROI 绕过身份：门禁应比较观测集合/证据版本，不只比较时间范围。
+- 图恢复重复付费：检查节点副作用包装和业务调用账本，不仅调整 checkpoint 参数。
+- 无限往返复核：检查累计轮数是否因换节点/重启而清零。
+- 身份结构合法但画面错误：这是模型质量问题，保留待复核和评估，不能通过降低结构校验伪装解决。
+
+完成标准：真实可执行图能完整走通 mock 与已具条件的 live 短范围；关键门禁测试通过；未解决范围明确保留；Prompt 改动有版本且不会悄悄污染旧结果。
+
+P5：中文界面与受约束的可视化工作流
+
+依赖：P1–P4；可先并行做页面布局，但本阶段完成必须连接真实后端。
+
+任务：
+1. 实现六个中文区域：项目与导入、行为与提示词、工作流、运行与预算、结果复核、导出与诊断。
+2. 首次使用向导只收集必要信息，自动发现同目录关联文件、读取关键点与来源，不要求用户填技术 schema。缺 key 可明确选择演示模式。
+3. Prompt 编辑器提供变量提示、预览实际输入、保存版本、diff、恢复和小范围试跑；用户不编辑最终机器契约。
+4. React Flow 画布只使用白名单节点，输入/输出端口有类型；布局变化不改变执行语义。后端编译检查必需路径、变量、参数与循环限制。
+5. 身份提交、预算前置检查、导出门禁作为不可绕过能力由后端保证。前端上锁用于解释，不作为唯一保护。
+6. 普通连线禁止未经声明的循环；受控补证节点可以具有有界内部循环，不能将所有循环一律删除而破坏方案。
+7. 保存草稿、校验、发布新工作流版本、从版本创建任务均是真实动作。运行中任务冻结版本，画布编辑只影响新任务或明确重跑。
+8. 运行页显示真实节点状态、原视频已覆盖时长、已完成/未知窗口、实时费用与上限。停止表示停止新派发，并清楚展示在途请求。
+9. 复核页提供视频及精确帧图、时间轴、证据锚点、原 ID/局部 ID 对照、框与七点、角色、边界和身份未知区间。
+10. 演示模式常驻醒目标识，模拟结果与真实结果分开；无真实视频时显示缺素材，不使用无关视频蒙混过关。
+11. API key 仅提交给后端，前端表单不回显完整值。错误提示说清楚发生什么、影响范围以及可执行下一步。
+12. 页面可刷新恢复项目/任务，运行不依赖页面保持打开；不展示无证据的准确率卡片。
+
+需产出文件：
+- frontend/src/ 中完整页面、组件、API client、状态和类型。
+- workflow 前后端共享/生成的契约，backend 图验证接口。
+- tests/e2e/onboarding.spec.*、prompt_versions.spec.*、workflow_guards.spec.*、job_controls.spec.*、review.spec.*。
+- artifacts/acceptance/P5_ui/：真实截图、必要录屏、Playwright 报告。
+
+可执行验收步骤：
+1. 在 frontend 执行锁定依赖安装、typecheck、lint、build；不得以关闭类型检查解决接口不匹配。
+2. 启动真实后端与 worker，再运行 Playwright 端到端测试。
+3. 从空项目开始：导入文件→选择目标行为→修改 Prompt→保存版本→配置预算→运行 mock→观察状态→复核→进入导出预检。页面刷新后内容仍在。
+4. 拖出非法边、删掉必需门禁、修改请求直接绕过 UI，验证前端反馈与后端拒绝一致。
+5. 开两个页面同时修改工作流，验证版本冲突明确提示，不静默覆盖。
+6. 按停止、恢复、取消，核对后台真实队列和费用状态；不能仅改变前端图标。
+7. 用键盘完成主要操作；检查长中文、错误消息、窄窗口、空数据和大列表不会遮挡关键按钮。
+
+失败排查：
+- 按钮只有动画：查 network 和后端 job_id，必须接入实际用例。
+- 图能保存却不能运行：检查草稿/发布版本、后端编译和节点注册表映射。
+- 页面刷新进度归零：将持久任务状态作为事实来源，前端缓存只用于展示。
+- 逐帧与播放器不一致：以源帧索引图和时间映射为准，播放器仅提供连续预览。
+- 演示指标看似真实：从数据源到页面统一添加模式标记和过滤，而不是只放一个小图标。
+
+完成标准：用户可以在中文界面完成真实操作闭环；Prompt/Workflow 修改可验证生效；端到端测试通过；没有假运行按钮、硬编码成功事件或虚构效果图。
+
+P6：人工复核、旧格式导出与源视频回读
+
+依赖：P0–P5；自动 profile 可在此前完成绑定后启用。
+
+任务：
+1. 实现机器分析结果与人工审核记录分离。真实点击确认后才产生审核事件、用户/时间/修订信息和 manual_review_id。
+2. 继续读取已有消费者绑定自动 profile：合法字符串 confidence、screening_status、无审核 ID 表示、role_key 与行为子区间规则。无法确定时 final_export=paused_profile_unbound，内部分析仍可完成。
+3. 人工确认 profile 只有真实审核记录且所绑定输入/身份/事件版本仍有效时可用；修改依赖后原确认不能无条件沿用。
+4. 导出规划默认名义 5 秒，按原始帧边界取实际时长。短事件加上下文，长事件保留完整账本并选代表性展示片段。
+5. 同类间隔参考点必须在配置中明确。若旧配置未绑定，界面用直观描述供一次性选择并保存；不要求用户编辑 YAML，不悄悄猜测。
+6. 检查整个导出范围内的身份，包括前后补足画面、其他保留检测及跨窗口重叠。新上下文没有身份覆盖时回补证流程。
+7. 默认从原视频全画幅连续帧导出；如配置固定 ROI，对所有框/关键点做一致坐标转换，source.crop_region 写实际最终 ROI。
+8. 若源视频范围不足 5 秒，按明确策略标记实际较短或挂起；不得复制帧、黑屏填充或编造时间来凑 5 秒。
+9. 先写临时导出目录，视频/JSON 回读全部通过后原子发布。不要把半写入目录当作成功结果。
+10. 三 JSON 保持既有顶层结构和类型；内部 evidence_manifest、身份补丁、完整事件和成本账本放项目内部，不塞进旧导出顶层。
+
+需产出文件：
+- exporters/legacy.py、profiles.py、validator.py；真实视频裁剪/编码实现。
+- 人工审核 API、页面与审计表。
+- tests/integration/test_legacy_export_roundtrip.py、test_export_identity_scope.py、test_human_review_provenance.py、test_unbound_profile.py、test_export_failure_atomicity.py。
+- artifacts/acceptance/P6_export/：真实测试输出、回读结果、消费者导入证据。
+- docs/export_contract_verified.md。
+
+可执行验收步骤：
+1. 用明确测试素材生成 clip.mp4 + annotation.json + metadata.json + tracks.json，使用 ffprobe/PyAV 回读实际帧数、时长、宽高及索引。
+2. JSON 校验包括：tracks 连续零基 frame；time 与实际时间映射一致；包含终帧规则；源定位正确；参与 ID/角色引用存在；七点顺序与骨架一致；裁剪坐标一致。
+3. 测试“事件短于 5 秒但上下文有 ID 交换”，确认导出门禁覆盖整个 5 秒，而不是只检查事件本体。
+4. 测试无 key/mock、AI 自动结果、真实人工点击确认三种来源；只有最后一种可写对应 human_confirmed/审核 ID。
+5. 自动 profile unbound 时运行完整内部分析，确认仅最终兼容导出挂起，其他功能继续可用。
+6. 用实际旧导入器回读导出包。若导入器尚未提供，记录 schema 自检通过与旧消费者未验证，不能声称兼容验收完成。
+7. 运行：uv run --frozen pytest tests/integration/test_legacy_export_roundtrip.py tests/integration/test_export_identity_scope.py tests/integration/test_human_review_provenance.py tests/integration/test_unbound_profile.py tests/integration/test_export_failure_atomicity.py -q。
+
+失败排查：
+- 少一帧/多一帧：检查内部半开区间到外部 inclusive end 的转换。
+- tracks 对应抽样帧而非视频：从最终连续源帧集合重建 tracks，不复用 API 输入序号。
+- human_confirmed 被自动填入：拆分分析状态与人工审核状态，回查审核审计记录。
+- 旧程序拒绝导入：定位字段类型、枚举、role_key、子区间与来源字段，不通过删除校验伪装成功。
+- 文件写入失败仍显示成功：检查临时目录与原子发布、异常回滚、资源关闭和磁盘空间。
+
+完成标准：视频与三 JSON 自检通过；可取得旧消费者时回读通过；身份/审核/来源语义正确。未绑定或缺消费者时给出具体挂起状态，不阻塞其他模块交付。
+
+P7：故障注入、标注评估与受控真实试运行
+
+依赖：P0–P6；可用 mock 完成工程故障测试，真实效果评估需要真实视频、标注和已授权预算。
+
+任务：
+1. 建立确定性工程回归集：清晰观测、ID 跳变、交叉、缺检、重叠合并、混合骨架、角色反转、短事件、分块边界和不足 5 秒源范围。
+2. 建立故障注入：断网、429、超时、供应商结果未知、响应截断、worker 崩溃、API 重启、磁盘不足、权限错误、无 FFmpeg、SQLite 写冲突。
+3. 将工程一致性与模型准确率分开报告。mock/合成素材只用于流程、时间空间和容错测试。
+4. 人工标注真实数据按原始视频/场次分组划分调试与留出评估，避免相邻重叠片段泄漏。提示词在调试集调整，冻结版本后再评估留出集。
+5. 指标至少包含：片段内 ID 交换、身份未知比例、事件 Precision/Recall/F1、短事件召回、边界误差、误报每小时、覆盖比例、未评估范围、实际 API 费用/源视频小时。
+6. 候选之外保留独立连续标注区间和抽查，不能只评价被系统挑中的阳性片段。准确率不能只用“命中几个片段/已有片段总数”替代完整事件评估。
+7. 真实试运行从已授权的小范围开始，确认 usage 与费用账本、身份和导出效果，再按用户预算扩大。没有授权不得自动运行长视频付费任务。
+8. 对一次调用/一个窗口设置有限重试、补证轮数和时间预算；未达到效果目标如实列出失败案例和下一步，不填虚构数字。
+
+需产出文件：
+- tests/integration/test_failure_recovery_matrix.py、test_budget_faults.py、test_large_input_streaming.py。
+- evaluation/ 实现及标注导入工具。
+- docs/evaluation_protocol.md、artifacts/acceptance/P7_engineering_report.*。
+- 有真实标注才生成 artifacts/evaluation/<run_id>/metrics.json、案例清单与费用记录。
+- docs/known_issues.md：真实问题、重现、影响和处理状态。
+
+可执行验收步骤：
+1. 运行所有 unit/integration 测试并生成报告；故障测试必须检查最终数据和账本，而不是只检查返回码。
+2. 在模型响应已持久化、身份已提交、导出已写临时目录等关键点分别中断恢复，验证没有重复版本、重复发布或重复结算。
+3. 使用较大流式 fixture 测量内存上界与处理进度，报告环境和素材规模，不把结果外推到未测试硬件。
+4. 有标注时运行固定评估命令，保存 Prompt/Workflow/模型/输入/身份版本以及分母定义；无标注时指标显示未评估。
+5. 有 key 和已授权短范围时执行 live smoke，保存脱敏请求 ID、实际 usage、结果和导出证据；否则记 blocked_credentials 或 blocked_video，不伪装 skip 为通过。
+
+失败排查：
+- identity_unknown 大量出现：分析画面信息、窗口长度与观测质量，不能用自动强制分配 ID 使指标好看。
+- 短攻击漏检：检查采样覆盖、候选之外评估、最短可见动作与边界证据，不能仅提高输出置信阈值。
+- 费用偏高：按身份/行为/补证分解调用量、重复素材和输出 token；保留召回约束，避免用漏检换漂亮账单。
+- 无法复现实验：检查所有版本、来源哈希、费率生效时间与缓存键是否进入账本。
+
+完成标准：工程故障矩阵通过或每个未通过项有明确阻断状态；真实效果只在有证据时报告；费用与覆盖可追溯；未测试项和已知问题完整公开。
+
+P8：跨平台发布、中文操作文档与最终交接
+
+依赖：P0–P7。平台不可访问时仍完成可执行发布脚本和现有平台实测，并明确另一个平台未实测。
+
+任务：
+1. 使用 lock 构建前端 dist，放入运行包，由 FastAPI 提供静态资源；确认运行包无需 Node/npm/Vite。
+2. 提供 Windows 的 setup_windows.cmd、start_windows.cmd、stop_windows.cmd，Ubuntu 的 setup_ubuntu.sh、start_ubuntu.sh、stop_ubuntu.sh，或同等清晰命名。
+3. 首次安装在专用环境中完成依赖，后续启动优先使用已安装环境。不要打包跨平台复用的 .venv；各平台依据 lock 安装兼容依赖。
+4. 启动器检查环境、FFmpeg、数据目录、端口、数据库迁移、API 和 worker；健康后打开浏览器。重复启动不重复消费任务；停止时保存可恢复状态。
+5. 建立备份/恢复、日志与脱敏诊断导出。文件路径包含空格、中文、Windows 盘符时均可用。
+6. 提供新手手册：首次设置、演示与真实模式、导入、选行为、改 Prompt、搭工作流、设预算、查看未知、复核、导出、故障处理。以真实界面截图说明，不能使用未实现页面。
+7. 交付源代码、版本锁、预构建前端、启动脚本、真实测试报告、平台矩阵、已知问题和可重复示例。若有缺口，分开列“已实现”“已验证”“待外部输入”，不能笼统写全部完成。
+8. 旧 CLI 如存在须再次执行兼容回归；饮水、电击等范围外模块的已有必要回归不得被破坏。
+
+需产出文件：
+- dist/release/ 或实际发布目录，包含可运行后端、预构建前端与平台脚本。
+- docs/用户使用手册.md、docs/安装与故障排查.md、docs/开发维护说明.md。
+- docs/platform_validation.md、docs/known_issues.md、docs/final_delivery_report.md。
+- artifacts/acceptance/P8_platform/：实际 Windows/Ubuntu 的启动日志、环境版本、界面证据、验收结果。
+- DELIVERY_STATUS.json：功能实现、工程测试、在线验证、旧消费者回读、Windows、Ubuntu 各自状态和阻断原因。
+
+可执行验收步骤：
+1. 在干净发布目录运行平台 setup 与 start，确认浏览器打开真实界面，doctor 和健康检查通过。
+2. 在不使用 Node 的运行环境启动发布版，完成演示闭环；确认静态资源无 CDN 强依赖导致离线白屏。
+3. Windows 与 Ubuntu 各执行一次导入→Prompt 版本保存→工作流校验→mock 任务→复核→具备条件的导出→停止→恢复。
+4. 每个平台至少验证中文/空格路径、端口占用、二次启动、缺 FFmpeg 和未配置 key 的提示。
+5. 在已授权、具备凭据与视频的平台补做短范围 live smoke；没有条件的平台如实标记未验证。
+6. 核对发布包中的版本、锁文件、测试报告与源码修订一致；检查示例和诊断包没有 API key。
+
+失败排查：
+- 发布版要求 npm run dev：构建产物未正确托管，应修正 release 目录与静态路由。
+- 双击即退出：启动器需要捕获错误并写日志/显示诊断，不能让用户猜终端信息。
+- Windows 路径转义失败：统一 pathlib 与结构化参数调用，避免拼接含空格的 shell 命令。
+- Ubuntu 无桌面：启动后显示访问地址，远程访问按已授权连接方式配置；不能宣称已自动打开用户本机浏览器。
+- 只有 Linux 实测：平台矩阵将 Windows 标为未实测，保留可执行脚本和明确测试步骤，不能写“Windows 已验证”。
+
+完成标准：交付包含真实应用和可复现测试；用户能通过中文界面操作，无需手改代码/YAML；已实测平台可一键启动；未实测平台、缺少凭据/视频/旧消费者等问题明确列出。不得以本文的再版或另一个空项目骨架代替交付。
+
+五、最终回报给用户的内容
+
+Codex 完成开发后，最终回复必须同时说明：
+1. 交付目录/压缩包、启动入口和首次使用的最短步骤。
+2. 哪些能力已实现、哪些已在真实环境验证，演示模式与真实 API 模式的区别。
+3. 实际测试命令、结果与报告位置；Windows/Ubuntu 分别列状态。
+4. 三 JSON 兼容验证情况、自动 profile 绑定情况、人工审核来源规则。
+5. 实际是否发生付费调用、调用范围与费用；未调用则明确写未调用。
+6. 已知问题、阻断的外部条件及可执行下一步。缺外部条件时也交付已经完成的可运行部分，不把全部工作退回给用户。
+
+验收不能接受的交付：只有架构图；只有 Prompt/YAML；只有前端静态演示；运行按钮仅播放动画；全部请求都使用 mock 却标作真实识别；虚构准确率；没有实际视频却声称裁剪完成；把 API 结果写成人工确认；通过删除身份/预算/导出门禁来“跑通”；声称未经实测的平台已经验证。

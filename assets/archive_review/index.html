@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mouse Harness · 行为候选审核</title>
+    <link rel="stylesheet" href="/review.css?v=20261224b" />
+    <script type="module" src="/review.js?v=20261224b"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <span class="mark">M</span>
+        <div>
+          <span class="eyebrow">MOUSE HARNESS / LOCAL REVIEW</span>
+          <h1>行为候选审核</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="progress">正在读取归档…</span
+        ><span
+          id="overall-pass-rate"
+          class="pass-rate-pill unavailable"
+          title="计算公式：通过 / (通过 + 不通过)"
+          >总通过率 无法计算</span
+        ><a href="/api/export/json" download>导出 JSON</a
+        ><a href="/api/export/csv" download>导出 CSV</a>
+      </div>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <h2>候选片段</h2>
+          <p id="source-label">本地归档 · 待人工确认</p>
+        </div>
+        <span class="local-badge">● 仅在本机审核</span>
+      </section>
+      <nav id="categories" aria-label="按识别行为分类"></nav>
+      <section
+        class="pass-rate-bar"
+        id="pass-rate-bar"
+        aria-label="审核通过率统计"
+      >
+        <div class="pass-rate-head">
+          <strong id="pass-rate-overall-detail"
+            >总通过率：无法计算 (0 / 0)</strong
+          ><span class="pass-rate-formula"
+            >口径：通过 / (通过 + 不通过) · 存疑与待审核不计入分母</span
+          >
+        </div>
+        <div id="pass-rate-by-behavior" class="pass-rate-grid"></div>
+      </section>
+      <div class="workspace">
+        <aside class="sidebar">
+          <div class="list-tools">
+            <label for="search">搜索 ID / 片段编号</label
+            ><input id="search" type="search" placeholder="例如：2990" />
+            <div class="filter-row">
+              <select id="status" aria-label="按审核状态筛选">
+                <option value="all">全部审核状态</option>
+                <option value="pending">待审核</option>
+                <option value="accepted">通过</option>
+                <option value="rejected">不通过</option>
+                <option value="uncertain">存疑</option></select
+              ><span id="list-count"></span>
+            </div>
+          </div>
+          <div id="clip-list" aria-label="候选片段列表"></div>
+        </aside>
+        <article class="detail" id="detail" hidden>
+          <div class="detail-top">
+            <div>
+              <div class="eyebrow" id="sample-number"></div>
+              <h2 id="behavior-title"></h2>
+            </div>
+            <span class="status-badge" id="current-status">待审核</span>
+          </div>
+          <div class="stage" id="stage">
+            <div class="stage-heading">
+              <strong id="stage-title"></strong
+              ><button id="fullscreen" title="全屏时保留目标高亮">
+                全屏审核
+              </button>
+            </div>
+            <div class="video-box">
+              <video id="video" preload="metadata" playsinline></video
+              ><canvas id="overlay" aria-label="目标视觉ID高亮叠层"></canvas>
+            </div>
+            <div class="stage-dock">
+              <div class="stage-timeline-wrap">
+                <div
+                  class="stage-timeline"
+                  id="stage-timeline"
+                  title="直接拖动进度条框选裁剪区间，或拖动左右手柄微调；点击/拖动红线跳转预览"
+                >
+                  <div class="stage-rail"></div>
+                  <div
+                    class="stage-mask stage-mask-left"
+                    id="stage-mask-left"
+                  ></div>
+                  <div
+                    class="stage-mask stage-mask-right"
+                    id="stage-mask-right"
+                  ></div>
+                  <div
+                    class="stage-crop-fill"
+                    id="stage-crop-fill"
+                    title="整段状态下可直接拖选区间；已选区间状态下拖动可整体平移（按住 Shift 可重选）"
+                  ></div>
+                  <div
+                    class="stage-handle stage-handle-start"
+                    id="stage-handle-start"
+                    role="slider"
+                    tabindex="0"
+                    aria-label="裁剪起点帧"
+                    aria-valuemin="0"
+                    aria-valuemax="0"
+                    aria-valuenow="0"
+                    title="拖动调整裁剪起点帧（选中后可用 ←/→ 微调，Shift ±10 帧）"
+                  >
+                    <span class="handle-grip"></span>
+                  </div>
+                  <div
+                    class="stage-handle stage-handle-end"
+                    id="stage-handle-end"
+                    role="slider"
+                    tabindex="0"
+                    aria-label="裁剪终点帧"
+                    aria-valuemin="0"
+                    aria-valuemax="0"
+                    aria-valuenow="0"
+                    title="拖动调整裁剪终点帧（选中后可用 ←/→ 微调，Shift ±10 帧）"
+                  >
+                    <span class="handle-grip"></span>
+                  </div>
+                  <div
+                    class="stage-playhead"
+                    id="stage-playhead"
+                    title="拖动播放头预览当前帧"
+                  >
+                    <span class="playhead-knob"></span>
+                  </div>
+                  <div class="stage-drag-tip" id="stage-drag-tip" hidden></div>
+                </div>
+              </div>
+              <div class="stage-controls">
+                <div class="stage-controls-left">
+                  <button
+                    type="button"
+                    id="stage-play-toggle"
+                    aria-pressed="false"
+                  >
+                    ▶ 播放
+                  </button>
+                  <span id="stage-time">00:00.00 / 00:00.00 · 帧 0/0</span>
+                </div>
+                <div class="stage-controls-right">
+                  <span id="stage-crop-badge">选区：帧 0–0</span>
+                  <button type="button" id="stage-preview-crop">
+                    预览选区
+                  </button>
+                  <button type="button" id="stage-reset-crop">重置</button>
+                  <button
+                    type="button"
+                    id="stage-quick-crop"
+                    class="stage-quick-crop"
+                  >
+                    ✂ 裁剪选中区
+                  </button>
+                </div>
+              </div>
+              <div class="stage-dock-hint">
+                <span
+                  >拖动进度条框选裁剪区间 · 拖左右绿手柄微调 ·
+                  导出类别与备注沿用下方“你的审核决定”</span
+                >
+                <span id="stage-crop-status" role="status"></span>
+              </div>
+              <p
+                id="playback-idle-notice"
+                class="idle-notice"
+                role="status"
+                hidden
+              ></p>
+            </div>
+          </div>
+          <div class="transport">
+            <div class="button-group">
+              <button id="prev-frame" title="向前一帧">−1 帧</button
+              ><button id="next-frame" title="向后一帧">+1 帧</button
+              ><button id="replay">从头重播</button>
+            </div>
+            <div class="play-options">
+              <label
+                >速度
+                <select id="speed">
+                  <option value="0.25">0.25×</option>
+                  <option value="0.5">0.5×</option>
+                  <option value="1" selected>1×</option>
+                  <option value="1.5">1.5×</option>
+                  <option value="2">2×</option>
+                </select></label
+              ><label><input id="loop" type="checkbox" checked /> 循环</label
+              ><label
+                ><input id="show-others" type="checkbox" checked /> 其他鼠
+                ID</label
+              ><label
+                ><input id="show-overlay" type="checkbox" checked />
+                目标高亮</label
+              ><label
+                ><input id="pick-on-video" type="checkbox" /> 画面点选 ID</label
+              >
+            </div>
+          </div>
+          <div class="frame-status">
+            <span id="frame-clock">正在载入视频…</span
+            ><span id="overlay-status" role="status">正在读取逐帧 ID…</span>
+          </div>
+          <section class="target-section">
+            <div class="section-label">
+              目标小鼠 ID 选择
+              <small
+                >点击已选 ID 即可移除；勾选“画面点选
+                ID”可直接点击视频中的小鼠框</small
+              >
+            </div>
+            <div id="target-ids"></div>
+            <div class="id-picker-toolbar">
+              <button type="button" id="pick-current-frame-ids">
+                全选当前帧 ID
+              </button>
+              <button type="button" id="reset-target-ids">
+                恢复原始候选 ID
+              </button>
+              <button type="button" id="clear-target-ids">清空已选</button>
+              <div class="manual-id-box">
+                <input
+                  id="manual-id-input"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="输入 ID"
+                  aria-label="手动添加目标小鼠 ID"
+                />
+                <button type="button" id="add-manual-id">添加</button>
+              </div>
+            </div>
+            <div class="all-ids-block">
+              <span class="sub-label"
+                >本片段全部出现的小鼠 ID（点击切换选中）：</span
+              >
+              <div id="all-clip-ids"></div>
+            </div>
+            <p id="missing-targets" role="status"></p>
+          </section>
+          <div class="facts">
+            <div>
+              <span>原视频裁剪区间</span><strong id="source-time"></strong>
+            </div>
+            <div>
+              <span>片段长度 / 帧数</span><strong id="duration"></strong>
+            </div>
+            <div>
+              <span>模型自报把握</span><strong id="confidence"></strong>
+            </div>
+          </div>
+          <details class="evidence">
+            <summary>模型识别依据与来源文件</summary>
+            <p id="evidence-text"></p>
+            <p id="refine-text"></p>
+            <p id="event-time"></p>
+            <div id="source-files"></div>
+            <p id="sample-id" class="mono"></p>
+          </details>
+          <section class="cropped-exports" id="cropped-exports" hidden>
+            <div class="crop-list-header">
+              <span
+                >当前片段已裁剪导出 (<strong id="crop-count">0</strong>)</span
+              >
+              <span id="crop-dir-hint" class="mono"></span>
+            </div>
+            <div id="crop-list"></div>
+          </section>
+          <section class="review-panel">
+            <div class="section-label">
+              你的审核决定 <span id="save-status" role="status"></span>
+            </div>
+            <div class="review-fields">
+              <label
+                >审核后的行为类别<select
+                  id="corrected-behavior"
+                ></select></label
+              ><label class="note-field"
+                >备注<textarea
+                  id="note"
+                  rows="2"
+                  placeholder="例如：目标 ID 不对应、行为不明确、起止时间偏长…"
+                ></textarea>
+              </label>
+            </div>
+            <div class="review-actions">
+              <button class="accept" data-decision="accepted">✓ 通过</button
+              ><button class="reject" data-decision="rejected">✕ 不通过</button
+              ><button data-decision="uncertain">? 存疑</button
+              ><button class="reset" data-decision="pending">
+                重置为待审核</button
+              ><span>决定会保存到本机文件</span>
+            </div>
+          </section>
+          <div class="bottom-nav">
+            <button id="previous">← 上一条</button><span id="position"></span
+            ><button id="next">下一条 →</button>
+          </div>
+          <p class="footnote">
+            此页展示模型候选，不代表已验证的行为真值。高亮来自归档 tracks.json
+            的原始视觉
+            ID；目标缺失时不推断、不补框。审核记录单独保存，原视频和模型标签保持原样。
+          </p>
+        </article>
+        <div class="empty" id="empty" hidden>
+          当前筛选没有片段。请更换行为类别或审核状态。
+        </div>
+      </div>
+      <footer>
+        <span id="record-location"></span
+        ><span
+          >快捷键：空格播放 / 暂停，拖动视频底部进度条框选裁剪区间，[ / ]
+          设起止帧，← → 切换片段</span
+        >
+      </footer>
+      <p id="error" role="alert" hidden></p>
+    </main>
+  </body>
+</html>

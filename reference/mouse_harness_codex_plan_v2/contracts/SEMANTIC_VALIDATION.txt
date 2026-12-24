@@ -1,0 +1,34 @@
+内部 Schema 与业务语义校验规则
+
+Schema 是内部合同，适配器可生成供应商支持的简化 Schema；不得因供应商不支持某个 JSON Schema 关键字而删除本地业务检查。
+严格区分模型输出的提议和程序提交的事实。新 identity_revision 由程序提交，模型不能自行给自己铸造已确认版本。
+
+身份结果
+1. request_id、input_revision、identity_scope_id、base_identity_revision、evidence_revision 必须匹配实际请求，拒绝晚到旧响应覆盖。
+2. unit_id 指向输入准备的明确观测成员集合。一个 unit 可以被按半开源帧范围切开，不能假定旧 tracklet 身份不变。
+3. 展开 assignment 只能指派实际 observation_id；范围外、重复冲突、引用不存在或同帧同身份多主观测均拒绝。
+4. assigned 必须有正整数 local_mouse_id，其他状态 local_mouse_id 必须为 null。duplicate 还必须引用同帧有效主观测；merged 不复制坐标。
+5. resolved 不是自动认定真值。只有本地语义校验通过才提交；需完整覆盖的检测仍有 unknown/merged 时阻止“完整身份已解析”状态。
+6. 每次证据变化都形成新 hash。映射未变化时可只增加 identity_evidence_ack；变化时重建版本并使依赖行为失效。
+7. 行为节点需要 (identity_revision, evidence_revision, input_revision) 三者当前有效，范围覆盖不能替代精确证据确认。
+
+行为结果
+1. 所有版本与当前运行快照匹配；行为ID必须与目标类别相同，参与者局部ID必须在该scope存在。
+2. 半开源帧范围 start < end，不能越过视频或所审查上下文。事件边界应能引用真实样本或有不确定区间。
+3. onset_lower <= start <= onset_upper；offset_lower <= end <= offset_upper。稀疏证据不允许凭空承诺原帧精度。
+4. resolved 事件仍需业务规则通过；角色和个体数量由目标行为定义决定，不写死双鼠。
+5. no_event_observed 仅表示当前证据策略下未观测到。低采样不能证明快速行为不存在；未处理、错误、unknown从不转negative。
+6. 模型 evidence_request 只能是许可枚举，范围/ROI/密度需验证，并先预算预留。禁止执行模型生成的shell/代码。
+7. 身份问题退回身份API。补证后必须先获得新证据确认，再恢复行为或导出阶段。
+
+导出结果
+1. annotation.mouse_ids 与 participants[].track_ids 都引用同片段 tracks 中的局部整数ID，所有保留检测身份覆盖。
+2. 视频实际帧数、tracks数组长度、metadata.clip.frame_count相等，frame从0连续；空检测帧也保留。
+3. 时间按真实PTS单调，结束边界与末帧起点区分。inclusive/half-open只在适配边界转换。
+4. 输出box/关键点都在实际输出坐标系；超出ROI的处理有明确规则与审计，不裁剪坐标掩盖错误。
+5. confidence仍为字符串；机器输出不得human_confirmed；manual_review_id只能由真实审核记录生成。
+6. 自动profile需要实际消费者验证；JSON可解析不代表旧软件可读。profile未绑定只挂起正式兼容导出。
+7. 写临时目录，完整校验通过后原子提交。失败文件不参与事件统计与正式下载。
+
+模型输出展示
+可展示短的可见证据说明与引用，不要求或保存模型私有逐步思维。真实API历史中的必要opaque元数据按供应商协议保留。

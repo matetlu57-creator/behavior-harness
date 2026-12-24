@@ -1,0 +1,237 @@
+{
+  "schema_version": "2.0",
+  "registry": [
+    {
+      "type": "prepare_evidence",
+      "kind": "tool",
+      "label": "准备证据",
+      "outcomes": [
+        "ready",
+        "unavailable"
+      ],
+      "system_required": true,
+      "prompt": null,
+      "call_guard_required": false,
+      "arbitrary_code_allowed": false
+    },
+    {
+      "type": "identity_guard",
+      "kind": "guard",
+      "label": "身份与证据检查",
+      "outcomes": [
+        "confirmed",
+        "needs_confirmation"
+      ],
+      "system_required": true,
+      "prompt": null,
+      "call_guard_required": false,
+      "arbitrary_code_allowed": false
+    },
+    {
+      "type": "identity_repair",
+      "kind": "model",
+      "label": "API 修复身份",
+      "outcomes": [
+        "complete",
+        "error"
+      ],
+      "system_required": false,
+      "prompt": "prompts/10_identity_repair.txt",
+      "call_guard_required": true,
+      "arbitrary_code_allowed": false
+    },
+    {
+      "type": "identity_validate",
+      "kind": "guard",
+      "label": "身份结果校验",
+      "outcomes": [
+        "accepted",
+        "needs_review",
+        "needs_evidence",
+        "unresolved"
+      ],
+      "system_required": true,
+      "prompt": null,
+      "call_guard_required": false,
+      "arbitrary_code_allowed": false
+    },
+    {
+      "type": "identity_review",
+      "kind": "model",
+      "label": "API 身份复核",
+      "outcomes": [
+        "complete",
+        "error"
+      ],
+      "system_required": false,
+      "prompt": "prompts/20_identity_review.txt",
+      "call_guard_required": true,
+      "arbitrary_code_allowed": false
+    },
+    {
+      "type": "identity_commit",
+      "kind": "tool",
+      "label": "提交身份版本",
+      "outcomes": [
+        "committed"
+      ],
+      "system_required": true,
+      "prompt": null,
+      "call_guard_required": false,
+      "arbitrary_code_allowed": false
+    },
+    {
+      "type": "resume_dispatch",
+      "kind": "router",
+      "label": "恢复所需阶段",
+      "outcomes": [
+        "behavior",
+        "refine",
+        "export"
+      ],
+      "system_required": true,
+      "prompt": null,
+      "call_guard_required": false,
+      "arbitrary_code_allowed": false
+    },
+    {
+      "type": "behavior_detect",
+      "kind": "model",
+      "label": "API 目标行为判断",
+      "outcomes": [
+        "complete",
+        "error"
+      ],
+      "system_required": false,
+      "prompt": "prompts/30_behavior_detect.txt",
+      "call_guard_required": true,
+      "arbitrary_code_allowed": false
+    },
+    {
+      "type": "event_refine",
+      "kind": "model",
+      "label": "API 边界精查",
+      "outcomes": [
+        "complete",
+        "error"
+      ],
+      "system_required": false,
+      "prompt": "prompts/40_event_refine.txt",
+      "call_guard_required": true,
+      "arbitrary_code_allowed": false
+    },
+    {
+      "type": "behavior_validate",
+      "kind": "guard",
+      "label": "行为结果校验",
+      "outcomes": [
+        "resolved",
+        "needs_evidence",
+        "identity_issue",
+        "reviewed_no_event",
+        "reviewed_limited",
+        "unresolved"
+      ],
+      "system_required": true,
+      "prompt": null,
+      "call_guard_required": false,
+      "arbitrary_code_allowed": false
+    },
+    {
+      "type": "request_evidence",
+      "kind": "tool",
+      "label": "执行补证计划",
+      "outcomes": [
+        "evidence_ready",
+        "limit_or_unavailable"
+      ],
+      "system_required": false,
+      "prompt": null,
+      "call_guard_required": false,
+      "arbitrary_code_allowed": false
+    },
+    {
+      "type": "export_plan",
+      "kind": "tool",
+      "label": "规划展示范围",
+      "outcomes": [
+        "ready"
+      ],
+      "system_required": false,
+      "prompt": null,
+      "call_guard_required": false,
+      "arbitrary_code_allowed": false
+    },
+    {
+      "type": "export_gate",
+      "kind": "guard",
+      "label": "完整范围与导出契约",
+      "outcomes": [
+        "ready",
+        "needs_identity_evidence",
+        "contract_unbound",
+        "unresolved"
+      ],
+      "system_required": true,
+      "prompt": null,
+      "call_guard_required": false,
+      "arbitrary_code_allowed": false
+    },
+    {
+      "type": "export_files",
+      "kind": "tool",
+      "label": "输出连续原帧与 JSON",
+      "outcomes": [
+        "written",
+        "error"
+      ],
+      "system_required": false,
+      "prompt": null,
+      "call_guard_required": false,
+      "arbitrary_code_allowed": false
+    },
+    {
+      "type": "export_validate",
+      "kind": "guard",
+      "label": "导出一致性检查",
+      "outcomes": [
+        "passed",
+        "failed"
+      ],
+      "system_required": true,
+      "prompt": null,
+      "call_guard_required": false,
+      "arbitrary_code_allowed": false
+    },
+    {
+      "type": "window_done",
+      "kind": "terminal",
+      "label": "范围完成",
+      "outcomes": [],
+      "system_required": true,
+      "prompt": null,
+      "call_guard_required": false,
+      "arbitrary_code_allowed": false
+    },
+    {
+      "type": "scope_pending",
+      "kind": "terminal",
+      "label": "保留未决",
+      "outcomes": [],
+      "system_required": true,
+      "prompt": null,
+      "call_guard_required": false,
+      "arbitrary_code_allowed": false
+    },
+    {
+      "type": "export_pending",
+      "kind": "terminal",
+      "label": "保留事件等待导出",
+      "outcomes": [],
+      "system_required": true,
+      "prompt": null,
+      "call_guard_required": false,
+      "arbitrary_code_allowed": false
+    }
+  ]
+}

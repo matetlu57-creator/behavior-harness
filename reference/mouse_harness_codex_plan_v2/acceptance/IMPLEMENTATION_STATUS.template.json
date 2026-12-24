@@ -1,0 +1,66 @@
+{
+  "schema_version": "2.0",
+  "artifact_type": "implementation_status_template",
+  "software_implemented": false,
+  "real_api_tested": false,
+  "real_video_tested": false,
+  "windows_tested": false,
+  "ubuntu_tested": false,
+  "phases": [
+    {
+      "id": "P0",
+      "status": "not_started",
+      "evidence_paths": [],
+      "blockers": []
+    },
+    {
+      "id": "P1",
+      "status": "not_started",
+      "evidence_paths": [],
+      "blockers": []
+    },
+    {
+      "id": "P2",
+      "status": "not_started",
+      "evidence_paths": [],
+      "blockers": []
+    },
+    {
+      "id": "P3",
+      "status": "not_started",
+      "evidence_paths": [],
+      "blockers": []
+    },
+    {
+      "id": "P4",
+      "status": "not_started",
+      "evidence_paths": [],
+      "blockers": []
+    },
+    {
+      "id": "P5",
+      "status": "not_started",
+      "evidence_paths": [],
+      "blockers": []
+    },
+    {
+      "id": "P6",
+      "status": "not_started",
+      "evidence_paths": [],
+      "blockers": []
+    },
+    {
+      "id": "P7",
+      "status": "not_started",
+      "evidence_paths": [],
+      "blockers": []
+    },
+    {
+      "id": "P8",
+      "status": "not_started",
+      "evidence_paths": [],
+      "blockers": []
+    }
+  ],
+  "notes": "Codex实际开发后填写，不能用本方案离线校验结果替代。"
+}

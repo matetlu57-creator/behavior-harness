@@ -1,0 +1,163 @@
+.harness-workflow-panel {
+  max-width: 1050px;
+  margin: 0 auto 24px;
+  padding: 22px;
+  border: 1px solid #dfe6df;
+  border-radius: 12px;
+  background: #fcfdfb;
+  color: #435247;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.harness-workflow-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+.harness-workflow-heading strong {
+  font-size: 18px;
+  color: #263d30;
+}
+.harness-workflow-heading p {
+  margin: 4px 0 12px;
+}
+.harness-workflow-heading > div:last-child {
+  display: flex;
+  gap: 8px;
+}
+.harness-workflow-heading button {
+  padding: 7px;
+  background: white;
+  border: 1px solid #dfe6df;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #536b5b;
+}
+.harness-workflow-panel h3 {
+  margin: 22px 0 10px;
+  font-size: 14px;
+  color: #273e30;
+}
+.harness-workflow-profile {
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: #edf3ed;
+  overflow-wrap: anywhere;
+}
+.harness-workflow-note {
+  padding: 10px 12px;
+  border: 1px solid #e8dfc3;
+  border-radius: 7px;
+  background: #faf8ee;
+  color: #756234;
+}
+.harness-workflow-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 3px 0 12px;
+  margin: 0;
+  list-style: none;
+}
+.harness-workflow-row > li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+.harness-workflow-row > li > svg {
+  color: #96a498;
+  flex-shrink: 0;
+}
+.harness-workflow-node {
+  width: 155px;
+  align-self: stretch;
+  padding: 12px;
+  border: 1px solid #dde4dd;
+  border-radius: 8px;
+  background: white;
+}
+.harness-workflow-node > span {
+  display: block;
+  font-size: 11px;
+  color: #768578;
+  margin-bottom: 6px;
+}
+.harness-workflow-node > strong {
+  display: block;
+  font-size: 13px;
+  color: #314d3b;
+}
+.harness-workflow-node > p {
+  margin: 7px 0 0;
+  font-size: 12px;
+  color: #667468;
+}
+.harness-workflow-node.is-passed,
+.harness-workflow-node.is-implemented {
+  border-top: 3px solid #70916a;
+}
+.harness-workflow-node.is-partial,
+.harness-workflow-node.is-running {
+  border-top: 3px solid #b3a16d;
+}
+.harness-workflow-node.is-not_implemented,
+.harness-workflow-node.is-pending {
+  border-style: dashed;
+  background: #f7f8f6;
+}
+.harness-workflow-node.is-failed,
+.harness-workflow-node.is-unknown {
+  border-top: 3px solid #af8770;
+}
+.harness-workflow-return {
+  font-size: 12px;
+  color: #766643;
+}
+.harness-workflow-path {
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.harness-workflow-run-title {
+  color: #365b43;
+  font-weight: 600;
+}
+.conversation-workflow-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #dce5db;
+  border-radius: 7px;
+  padding: 6px 10px;
+  background: white;
+  color: #46664e;
+  cursor: pointer;
+  font-size: 12px;
+  margin-right: 8px;
+}
+@media (max-width: 650px) {
+  .harness-workflow-panel {
+    padding: 14px;
+  }
+  .harness-workflow-node {
+    width: 145px;
+  }
+}
+.conversation-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.harness-system-prompts pre {
+  white-space: pre-wrap;
+  max-height: 300px;
+  overflow: auto;
+  font: inherit;
+  line-height: 1.7;
+}
+.harness-prompt-hash {
+  overflow-wrap: anywhere;
+  font-size: 11px;
+}

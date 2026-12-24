@@ -1,0 +1,47 @@
+你是本项目的实际开发执行者。请读取当前方案包，并把方案实现为可运行的软件。
+
+用户是零基础人员。最终日常操作只包括：在中文界面修改 Prompt、搭建受约束的 Workflow、选择输入、设置预算、运行和查看结果。首次需要用户提供 API Key 与文件。不要要求用户写 Python、手改 YAML/JSON 或自行排查环境。
+
+先依次读取：
+1. START_HERE.txt
+2. docs/TECHNICAL_SPEC.txt
+3. docs/IMPLEMENTATION_CONTRACTS.txt
+4. CODEX_EXECUTION_PLAN.txt
+5. configs 下的全部文件
+6. workflows/default.workflow.json、workflows/node_registry.json
+7. contracts、prompts、acceptance 下的规范
+8. fixtures/legacy_samples 三份真实格式样例
+
+如果当前目录已有代码，先读现有 AGENTS.md，识别已有模块和消费者契约，在隔离分支或新目录实现，保留原数据。没有仓库就创建标准模块化项目。不要覆盖旧项目，不改现有饮水和电击模块，不重新训练 YOLO。
+
+采用已定技术路线：React + TypeScript + React Flow 中文界面；FastAPI 控制面；独立 worker 执行 LangGraph；自定义 MouseBehaviorSDK；Google 官方 google-genai 原生 API 适配器；SQLite 业务账本与持久检查点；FFmpeg 原帧媒体处理。版本在开工时查官方文档并实测兼容后锁定，不把方案中的描述当作现成 SDK 字段。
+
+强制业务约束：
+- 每任务一个 target_behavior_id，表示行为类别，不是目标鼠编号；默认包含全部相关小鼠。
+- 由 API 先做局部身份推断。程序验证并应用补丁，再允许正式行为判断。
+- 新帧、新 ROI、新观测或时间扩展均使证据版本变化，必须先获得身份确认；仅时间范围相同不足以绕过。
+- 身份版本变化使依赖的行为结果失效。局部 ID 在最终片段和 padding 中稳定，不要求整段视频全球身份一致。
+- 原始输入只读；模型不得制造缺失框或七点；unknown、merged、duplicate 有独立处理。
+- 正式 clip 来自原视频连续真实帧，源帧/PTS/ROI 映射可追溯。
+- 5 秒为展示长度，与事件真实长度分开；同类间隔只影响展示选择，不删除事件账本。
+- 未处理、未知、错误和预算暂停不是阴性。不得伪造 human_confirmed。
+- 每次真实推理均通过预算预留与请求账本；禁自动升级贵模型和无界重试。
+
+执行方式：按 P0 到 P8 逐阶段实际开发、运行、验证和修复。普通可逆开发决策自主完成，持续推进。不要只回复计划，也不要用静态页面、伪代码或模拟准确率冒充完成。
+
+无需 Key 即可完成：中文界面、工作流编辑与编译、文件导入、媒体映射、身份补丁和业务验证、费用模拟、故障恢复、mock 端到端测试。mock 必须醒目标记并与真实项目隔离。
+
+真实 API 调用只在用户已提供凭据、选择素材并设置明确预算的任务内进行。此授权覆盖该任务预算内的正常调用，无需逐节点反复确认；不要自行付费跑整段长视频。没有 Key 或视频时继续完成不依赖它们的工作，把相关真实验收明确列为待完成。
+
+检查本地 SDK 版本与官方接口。当前 generateContent VideoMetadata.fps 范围 (0,24]；30fps 精查使用真实源帧图像序列。新接口或参数按 capability probe 验证，失败显式报告，不静默丢参数。记录并限制实际请求，防止 SDK 自动续写和自动工具调用绕过预算。
+
+导出前查实际下游读取代码，绑定 confidence/screening_status 允许值、manual_review_id 空值和 annotation 范围含义。找不到消费者时内部分析照常可用，兼容自动导出标记待绑定；不能让用户猜字段，不能复制样例人审状态。
+
+交付必须包含：
+1. 实际源码、依赖锁、预构建前端和 Windows 一键启动入口；Ubuntu 入口及实际测试状态。
+2. 可真实编辑 Prompt 和 Workflow 的中文界面；保存、版本、回滚、试运行和差异比较。
+3. 身份修复、行为识别、动态补证、预算、恢复和兼容导出完整链路。
+4. 有意义的自动测试与测试结果；真实模型评估和 mock 程序测试分开。
+5. 安装使用手册、诊断包功能、当前问题与未验证项清单。
+
+阶段完成后更新 IMPLEMENTATION_STATUS.json 和验证证据，阶段失败先定位修复，不能只把错误抛给用户。最终说明已做什么、如何启动、如何调 Prompt 和搭 Workflow，以及哪些真实效果尚待验证。

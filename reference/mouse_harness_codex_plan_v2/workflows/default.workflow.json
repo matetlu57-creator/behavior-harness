@@ -1,0 +1,404 @@
+{
+  "format": "mouse-harness-workflow/v2",
+  "id": "mouse_behavior_default",
+  "version": "2.0",
+  "execution_scope": "one_identity_scope",
+  "entry": "prepare_evidence",
+  "compiler_required": true,
+  "native_langgraph_yaml": false,
+  "driver": {
+    "kind": "persisted_scope_queue",
+    "outside_scope_graph": true,
+    "continue_other_scopes_after_local_pending": true,
+    "stop_new_paid_dispatch_on_budget_limit": true,
+    "combine_coverage_by_interval_union": true,
+    "cross_scope_events": "api_reconcile_before_merge"
+  },
+  "limits": {
+    "max_model_calls_per_scope": 8,
+    "max_refinement_rounds": 3,
+    "max_total_attempts_per_logical_request": 2,
+    "max_graph_transitions_per_scope": 200
+  },
+  "system_guards": [
+    "immutable_input",
+    "budget_reservation",
+    "evidence_identity_ack",
+    "identity_revision_match",
+    "no_unknown_to_negative",
+    "legacy_contract_before_export"
+  ],
+  "nodes": [
+    {
+      "id": "prepare_evidence",
+      "type": "prepare_evidence",
+      "position": {
+        "x": 180,
+        "y": 0
+      },
+      "settings": {}
+    },
+    {
+      "id": "identity_guard",
+      "type": "identity_guard",
+      "position": {
+        "x": 450,
+        "y": 0
+      },
+      "settings": {}
+    },
+    {
+      "id": "identity_repair",
+      "type": "identity_repair",
+      "position": {
+        "x": 720,
+        "y": 0
+      },
+      "settings": {
+        "prompt_file": "prompts/10_identity_repair.txt"
+      }
+    },
+    {
+      "id": "identity_validate",
+      "type": "identity_validate",
+      "position": {
+        "x": 180,
+        "y": 160
+      },
+      "settings": {}
+    },
+    {
+      "id": "identity_review",
+      "type": "identity_review",
+      "position": {
+        "x": 450,
+        "y": 160
+      },
+      "settings": {
+        "prompt_file": "prompts/20_identity_review.txt"
+      }
+    },
+    {
+      "id": "identity_commit",
+      "type": "identity_commit",
+      "position": {
+        "x": 720,
+        "y": 160
+      },
+      "settings": {}
+    },
+    {
+      "id": "resume_dispatch",
+      "type": "resume_dispatch",
+      "position": {
+        "x": 180,
+        "y": 320
+      },
+      "settings": {}
+    },
+    {
+      "id": "behavior_detect",
+      "type": "behavior_detect",
+      "position": {
+        "x": 450,
+        "y": 320
+      },
+      "settings": {
+        "prompt_file": "prompts/30_behavior_detect.txt"
+      }
+    },
+    {
+      "id": "event_refine",
+      "type": "event_refine",
+      "position": {
+        "x": 720,
+        "y": 320
+      },
+      "settings": {
+        "prompt_file": "prompts/40_event_refine.txt"
+      }
+    },
+    {
+      "id": "behavior_validate",
+      "type": "behavior_validate",
+      "position": {
+        "x": 180,
+        "y": 480
+      },
+      "settings": {}
+    },
+    {
+      "id": "request_evidence",
+      "type": "request_evidence",
+      "position": {
+        "x": 450,
+        "y": 480
+      },
+      "settings": {}
+    },
+    {
+      "id": "export_plan",
+      "type": "export_plan",
+      "position": {
+        "x": 720,
+        "y": 480
+      },
+      "settings": {}
+    },
+    {
+      "id": "export_gate",
+      "type": "export_gate",
+      "position": {
+        "x": 180,
+        "y": 640
+      },
+      "settings": {}
+    },
+    {
+      "id": "export_files",
+      "type": "export_files",
+      "position": {
+        "x": 450,
+        "y": 640
+      },
+      "settings": {}
+    },
+    {
+      "id": "export_validate",
+      "type": "export_validate",
+      "position": {
+        "x": 720,
+        "y": 640
+      },
+      "settings": {}
+    },
+    {
+      "id": "window_done",
+      "type": "window_done",
+      "position": {
+        "x": 180,
+        "y": 800
+      },
+      "settings": {}
+    },
+    {
+      "id": "scope_pending",
+      "type": "scope_pending",
+      "position": {
+        "x": 450,
+        "y": 800
+      },
+      "settings": {}
+    },
+    {
+      "id": "export_pending",
+      "type": "export_pending",
+      "position": {
+        "x": 720,
+        "y": 800
+      },
+      "settings": {}
+    }
+  ],
+  "edges": [
+    {
+      "source": "prepare_evidence",
+      "outcome": "ready",
+      "target": "identity_guard"
+    },
+    {
+      "source": "prepare_evidence",
+      "outcome": "unavailable",
+      "target": "scope_pending"
+    },
+    {
+      "source": "identity_guard",
+      "outcome": "confirmed",
+      "target": "resume_dispatch"
+    },
+    {
+      "source": "identity_guard",
+      "outcome": "needs_confirmation",
+      "target": "identity_repair"
+    },
+    {
+      "source": "identity_repair",
+      "outcome": "complete",
+      "target": "identity_validate"
+    },
+    {
+      "source": "identity_repair",
+      "outcome": "error",
+      "target": "scope_pending"
+    },
+    {
+      "source": "identity_validate",
+      "outcome": "accepted",
+      "target": "identity_commit"
+    },
+    {
+      "source": "identity_validate",
+      "outcome": "needs_review",
+      "target": "identity_review"
+    },
+    {
+      "source": "identity_validate",
+      "outcome": "needs_evidence",
+      "target": "request_evidence"
+    },
+    {
+      "source": "identity_validate",
+      "outcome": "unresolved",
+      "target": "scope_pending"
+    },
+    {
+      "source": "identity_review",
+      "outcome": "complete",
+      "target": "identity_validate"
+    },
+    {
+      "source": "identity_review",
+      "outcome": "error",
+      "target": "scope_pending"
+    },
+    {
+      "source": "identity_commit",
+      "outcome": "committed",
+      "target": "resume_dispatch"
+    },
+    {
+      "source": "resume_dispatch",
+      "outcome": "behavior",
+      "target": "behavior_detect"
+    },
+    {
+      "source": "resume_dispatch",
+      "outcome": "refine",
+      "target": "event_refine"
+    },
+    {
+      "source": "resume_dispatch",
+      "outcome": "export",
+      "target": "export_gate"
+    },
+    {
+      "source": "behavior_detect",
+      "outcome": "complete",
+      "target": "behavior_validate"
+    },
+    {
+      "source": "behavior_detect",
+      "outcome": "error",
+      "target": "scope_pending"
+    },
+    {
+      "source": "event_refine",
+      "outcome": "complete",
+      "target": "behavior_validate"
+    },
+    {
+      "source": "event_refine",
+      "outcome": "error",
+      "target": "scope_pending"
+    },
+    {
+      "source": "behavior_validate",
+      "outcome": "resolved",
+      "target": "export_plan"
+    },
+    {
+      "source": "behavior_validate",
+      "outcome": "needs_evidence",
+      "target": "request_evidence"
+    },
+    {
+      "source": "behavior_validate",
+      "outcome": "identity_issue",
+      "target": "identity_repair"
+    },
+    {
+      "source": "behavior_validate",
+      "outcome": "reviewed_no_event",
+      "target": "window_done"
+    },
+    {
+      "source": "behavior_validate",
+      "outcome": "reviewed_limited",
+      "target": "window_done"
+    },
+    {
+      "source": "behavior_validate",
+      "outcome": "unresolved",
+      "target": "scope_pending"
+    },
+    {
+      "source": "request_evidence",
+      "outcome": "evidence_ready",
+      "target": "identity_guard"
+    },
+    {
+      "source": "request_evidence",
+      "outcome": "limit_or_unavailable",
+      "target": "scope_pending"
+    },
+    {
+      "source": "export_plan",
+      "outcome": "ready",
+      "target": "export_gate"
+    },
+    {
+      "source": "export_gate",
+      "outcome": "ready",
+      "target": "export_files"
+    },
+    {
+      "source": "export_gate",
+      "outcome": "needs_identity_evidence",
+      "target": "request_evidence"
+    },
+    {
+      "source": "export_gate",
+      "outcome": "contract_unbound",
+      "target": "export_pending"
+    },
+    {
+      "source": "export_gate",
+      "outcome": "unresolved",
+      "target": "scope_pending"
+    },
+    {
+      "source": "export_files",
+      "outcome": "written",
+      "target": "export_validate"
+    },
+    {
+      "source": "export_files",
+      "outcome": "error",
+      "target": "scope_pending"
+    },
+    {
+      "source": "export_validate",
+      "outcome": "passed",
+      "target": "window_done"
+    },
+    {
+      "source": "export_validate",
+      "outcome": "failed",
+      "target": "scope_pending"
+    }
+  ],
+  "resume_semantics": {
+    "default_pending_stage": "behavior",
+    "continuation_stage_enum": [
+      "behavior",
+      "refine",
+      "export"
+    ],
+    "pending_stage_owned_by_controller": true,
+    "model_resume_stage_is_advisory": true,
+    "identity_subflow_preserves_original_continuation": true,
+    "export_coverage_repair_resumes_export_gate": true,
+    "identity_change_invalidates_behavior_and_forces_behavior_recheck": true
+  },
+  "notes": "终止状态交给外层持久队列调度，避免把长视频全部窗口塞进一个无限递归图。每个模型调用还有服务层 guard，UI 不可绕过。"
+}

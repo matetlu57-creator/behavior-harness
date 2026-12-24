@@ -1,0 +1,40 @@
+{
+  "schema_version": "2.0",
+  "project_name": "我的小鼠行为项目",
+  "mode": "mock",
+  "live_enabled": false,
+  "source": {
+    "video_path": null,
+    "tracks_path": null,
+    "metadata_path": null,
+    "annotation_path": null
+  },
+  "task": {
+    "target_behavior_id": "Attack",
+    "include_all_participants": true,
+    "global_identity_required": false,
+    "max_mice_design_target": 20
+  },
+  "profiles": {
+    "model": "configs/model_profile.json",
+    "sampling": "configs/sampling_profile.json",
+    "budget": "configs/budget_profile.json",
+    "export": "configs/export_profile.json",
+    "workflow": "workflows/default.workflow.json"
+  },
+  "runtime": {
+    "worker_concurrency": 1,
+    "scope_window_s": 10.0,
+    "scope_overlap_s": 1.0,
+    "window_policy": "expand_for_definition_and_evidence",
+    "state_store": "sqlite",
+    "separate_checkpoint_db": true
+  },
+  "ui": {
+    "locale": "zh-CN",
+    "advanced_settings_collapsed": true,
+    "show_evidence_before_run": true,
+    "mock_banner_required": true
+  },
+  "notes": "模板中的 null 由界面输入和 Codex 适配器填充。此文件不是现成应用，默认不发付费请求。"
+}

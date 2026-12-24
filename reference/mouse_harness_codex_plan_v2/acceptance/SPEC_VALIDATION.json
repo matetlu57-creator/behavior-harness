@@ -1,0 +1,183 @@
+{
+  "package": "mouse_harness_codex_plan_v2",
+  "validation_kind": "offline_specification_and_fixture_checks",
+  "passed": 41,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "all_json_parse",
+      "status": "passed"
+    },
+    {
+      "name": "required_documents",
+      "status": "passed"
+    },
+    {
+      "name": "nine_development_phases",
+      "status": "passed"
+    },
+    {
+      "name": "safe_offline_defaults",
+      "status": "passed"
+    },
+    {
+      "name": "budget_and_retry_limits",
+      "status": "passed"
+    },
+    {
+      "name": "probe_bootstrap",
+      "status": "passed"
+    },
+    {
+      "name": "no_implicit_agent_calls",
+      "status": "passed"
+    },
+    {
+      "name": "sampling_policy",
+      "status": "passed"
+    },
+    {
+      "name": "reject_native_video_30fps",
+      "status": "passed"
+    },
+    {
+      "name": "legacy_export_awaits_binding",
+      "status": "passed"
+    },
+    {
+      "name": "clip_identity_and_spacing",
+      "status": "passed"
+    },
+    {
+      "name": "workflow_routes_and_guards",
+      "status": "passed"
+    },
+    {
+      "name": "reject_removed_budget_guard",
+      "status": "passed"
+    },
+    {
+      "name": "reject_dangling_edge",
+      "status": "passed"
+    },
+    {
+      "name": "reject_unroutable_identity_continuation",
+      "status": "passed"
+    },
+    {
+      "name": "prompt_templates_and_variables",
+      "status": "passed"
+    },
+    {
+      "name": "identity_schema_and_cross_references",
+      "status": "passed"
+    },
+    {
+      "name": "behavior_schema_and_cross_references",
+      "status": "passed"
+    },
+    {
+      "name": "provisional_result_routes_to_evidence",
+      "status": "passed"
+    },
+    {
+      "name": "limited_review_not_reliable_negative",
+      "status": "passed"
+    },
+    {
+      "name": "reject_partial_packet_group_ack",
+      "status": "passed"
+    },
+    {
+      "name": "reject_incomplete_full_scope_evidence_ack",
+      "status": "passed"
+    },
+    {
+      "name": "long_event_export_intersection",
+      "status": "passed"
+    },
+    {
+      "name": "output_time_origin_policy",
+      "status": "passed"
+    },
+    {
+      "name": "example_media_honesty",
+      "status": "passed"
+    },
+    {
+      "name": "reject_merged_with_single_identity",
+      "status": "passed"
+    },
+    {
+      "name": "reject_same_frame_identity_collision",
+      "status": "passed"
+    },
+    {
+      "name": "reject_incomplete_resolved_identity",
+      "status": "passed"
+    },
+    {
+      "name": "reject_stale_identity_evidence",
+      "status": "passed"
+    },
+    {
+      "name": "reject_unknown_behavior_participant",
+      "status": "passed"
+    },
+    {
+      "name": "reject_stale_behavior_identity",
+      "status": "passed"
+    },
+    {
+      "name": "reject_out_of_scope_boundary",
+      "status": "passed"
+    },
+    {
+      "name": "reject_negative_with_events",
+      "status": "passed"
+    },
+    {
+      "name": "reject_wrong_target_behavior",
+      "status": "passed"
+    },
+    {
+      "name": "legacy_sample_counts",
+      "status": "passed"
+    },
+    {
+      "name": "legacy_annotation_types",
+      "status": "passed"
+    },
+    {
+      "name": "legacy_pose_actual_order",
+      "status": "passed"
+    },
+    {
+      "name": "legacy_source_frames_and_time",
+      "status": "passed"
+    },
+    {
+      "name": "media_volume_example",
+      "status": "passed"
+    },
+    {
+      "name": "acceptance_coverage",
+      "status": "passed"
+    },
+    {
+      "name": "report_and_diagrams_present",
+      "status": "passed"
+    }
+  ],
+  "paid_api_calls": 0,
+  "application_runtime_implemented": false,
+  "real_video_accuracy_evaluated": false,
+  "windows_app_tested": false,
+  "ubuntu_app_tested": false,
+  "limitations": [
+    "检查器只实现本包所用Schema子集，不是生产模型适配器",
+    "模型、界面、LangGraph编译器与导出程序仍由Codex开发",
+    "当前格式样例没有配套视频",
+    "自动导出状态枚举需下游消费者绑定"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema_version": "2.0",
+  "provider": "google_gemini",
+  "transport": "google-genai",
+  "api_mode": "generate_content",
+  "model_id": "gemini-3.8-flash",
+  "model_id_status": "official_name_verified_account_not_tested",
+  "api_key_env": "GEMINI_API_KEY",
+  "capability_probe_required": true,
+  "capability_probe_stages": [
+    "local_schema_and_account_metadata",
+    "budgeted_live_probe",
+    "production_enablement"
+  ],
+  "api_version": "resolve_and_pin_by_codex",
+  "sdk_version": "resolve_and_pin_by_codex",
+  "media_mode": "static",
+  "agentic_media_enabled": false,
+  "precision_media_mode": "image_sequence",
+  "automatic_function_calling": false,
+  "automatic_continuation": false,
+  "tools": [],
+  "model_auto_upgrade": false,
+  "silent_parameter_dropping": false,
+  "thinking": "provider_default_until_validated",
+  "temperature": "provider_default_until_validated",
+  "max_output_tokens": 8192,
+  "generate_content_static_video_fps_cap_snapshot": 24,
+  "capability_snapshot_date": "2026-10-24",
+  "notes": "这是本项目配置，适配器负责转换成锁定 SDK 真实字段；不将这些键直接原样发送到所有 API。输出上限是试运行起点，需按身份输出规模和费用验证。"
+}

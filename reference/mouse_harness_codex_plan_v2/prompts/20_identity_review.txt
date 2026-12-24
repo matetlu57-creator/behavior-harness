@@ -1,0 +1,11 @@
+任务：复核局部身份冲突或确认新增证据。
+请求信息：{{request_context_json}}
+证据清单：{{evidence_manifest_json}}
+原始观测与可展开分段：{{observation_units_json}}
+已有身份锚点：{{identity_anchors_json}}
+待复核结果与冲突：{{identity_review_context_json}}
+
+重点判断新增帧、新ROI或遮挡恢复是否支持原映射。同时间范围也可能包含以前没有看到的身份交换。acknowledged_evidence_ids只列本请求实际审查的媒体，不能将一包成功写为全部证据已确认。
+保留证据支持的指派；发现混身份段时明确切分。不要为了降低冲突数量强行延续某个编号。
+同时考虑前后锚点，但不要将第一次判断当作真值。完全不可辨识时保留unknown并说明最小补证需求。
+输出完整可应用于本次复核目标的identity_result，不得把尚未处理的观测隐式当作已确认。

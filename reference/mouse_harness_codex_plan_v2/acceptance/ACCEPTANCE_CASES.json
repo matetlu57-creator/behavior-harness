@@ -1,0 +1,299 @@
+{
+  "schema_version": "2.0",
+  "cases": [
+    {
+      "id": "T01",
+      "name": "两组鼠发生同一行为",
+      "expected": "不同鼠对均进入目标类别范围，不能锁定样例ID",
+      "program_test_required": true,
+      "real_video_evaluation_required": true,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T02",
+      "name": "源编号中途互换",
+      "expected": "API修复分段，不能全局替换source_track_id",
+      "program_test_required": true,
+      "real_video_evaluation_required": true,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T03",
+      "name": "源编号被重复使用",
+      "expected": "observation主键和局部scope区分不同物理鼠",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T04",
+      "name": "一个tracklet内混身份",
+      "expected": "允许切分并检测重复/遗漏指派",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T05",
+      "name": "同帧重复检测",
+      "expected": "duplicate引用合法，不产生同帧双主身份",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T06",
+      "name": "一个框包含两鼠",
+      "expected": "merged不复制坐标为两只确定单鼠",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T07",
+      "name": "遮挡缺失或混合关键点",
+      "expected": "unknown保持未决，不凭空插造轨迹",
+      "program_test_required": true,
+      "real_video_evaluation_required": true,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T08",
+      "name": "padding中身份交换",
+      "expected": "正式导出先修完整范围身份",
+      "program_test_required": true,
+      "real_video_evaluation_required": true,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T09",
+      "name": "同时间范围补一帧",
+      "expected": "新证据必须身份确认后才能继续行为",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T10",
+      "name": "延长时间范围",
+      "expected": "新增范围修身份并检查旧行为失效",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T11",
+      "name": "同一帧改ROI",
+      "expected": "新证据版本及正反空间映射正确",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T12",
+      "name": "重叠窗口相互冲突",
+      "expected": "联合复核，不能最后写入胜出",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T13",
+      "name": "异步响应倒序",
+      "expected": "拒绝过期base_identity_revision",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T14",
+      "name": "非均匀采样",
+      "expected": "使用源帧/PTS，不用样本序号除fps",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T15",
+      "name": "多级片段裁剪",
+      "expected": "frame0和parent frame19都映射到source5197",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T16",
+      "name": "可变或非整数fps",
+      "expected": "真实PTS、末帧与结束边界对应",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T17",
+      "name": "0.2秒攻击",
+      "expected": "不被5秒展示或统一最小时长过滤",
+      "program_test_required": true,
+      "real_video_evaluation_required": true,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T18",
+      "name": "超过5秒的长状态",
+      "expected": "足够分析上下文，完整事件时长独立保存",
+      "program_test_required": true,
+      "real_video_evaluation_required": true,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T19",
+      "name": "候选外真实事件",
+      "expected": "覆盖报告显示缺口，端到端召回计入漏检",
+      "program_test_required": true,
+      "real_video_evaluation_required": true,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T20",
+      "name": "预算耗尽和429",
+      "expected": "停止新派发，保留未决与实际费用",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T21",
+      "name": "超时后结果未知",
+      "expected": "保留预留，能查先查，不无界重试",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T22",
+      "name": "修改Prompt/定义",
+      "expected": "缓存按依赖失效，运行中快照不变",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T23",
+      "name": "同一事件跨窗口",
+      "expected": "有身份和事件证据才合并，不重复计数",
+      "program_test_required": true,
+      "real_video_evaluation_required": true,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T24",
+      "name": "视频首尾不足padding",
+      "expected": "平移或短片段明示，不造帧",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T25",
+      "name": "用户连线绕过身份",
+      "expected": "前后台均拒绝，给中文原因",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T26",
+      "name": "无上限工作流循环",
+      "expected": "编译拒绝或固定受控循环，不无限扣费",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T27",
+      "name": "SDK默认自动续写",
+      "expected": "真实HTTP尝试可数且受预算控制",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T28",
+      "name": "关闭浏览器和杀worker",
+      "expected": "持久恢复且不重复正式产物",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T29",
+      "name": "自动结果复制人审字段",
+      "expected": "校验拒绝，人工确认必须有新审核记录",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T30",
+      "name": "消费者契约缺失",
+      "expected": "内部分析继续，正式自动导出待绑定",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T31",
+      "name": "原生SDK与外壳输入差异",
+      "expected": "相同输入/参数请求等价，保存差异证据",
+      "program_test_required": true,
+      "real_video_evaluation_required": true,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T32",
+      "name": "新手完整操作路径",
+      "expected": "从启动到提示词/图编辑/试跑/导出无需写代码",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T33",
+      "name": "候选事件仍待定或申请补证",
+      "expected": "provisional/补证请求优先，不能直接走正式导出",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T34",
+      "name": "多包证据仅一包成功",
+      "expected": "未确认完整必需证据并集时不提交全局scope确认或最终结果",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T35",
+      "name": "长事件只展示中间5秒",
+      "expected": "局部标注使用event与export交集，完整时长另存账本",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    },
+    {
+      "id": "T36",
+      "name": "尝试删除unknown以通过导出",
+      "expected": "从不可变输入核对保留集合，禁止因身份失败静默删检测",
+      "program_test_required": true,
+      "real_video_evaluation_required": false,
+      "status": "not_implemented_in_plan_package"
+    }
+  ],
+  "rules": [
+    "机械测试不能证明模型正确率",
+    "按源视频或实验场次拆分调参和测试集",
+    "真实付费评估需已设预算",
+    "不得伪造通过状态"
+  ]
+}

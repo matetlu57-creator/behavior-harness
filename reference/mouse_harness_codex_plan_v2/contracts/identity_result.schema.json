@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/mouse-harness/identity-result",
+  "type": "object",
+  "properties": {
+    "request_id": {
+      "type": "string"
+    },
+    "input_revision": {
+      "type": "string"
+    },
+    "identity_scope_id": {
+      "type": "string"
+    },
+    "base_identity_revision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "evidence_revision": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "resolved",
+        "needs_evidence",
+        "unresolved"
+      ]
+    },
+    "acknowledged_evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "assignments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "unit_id": {
+            "type": "string"
+          },
+          "start_source_frame": {
+            "type": "integer"
+          },
+          "end_source_frame_exclusive": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "assigned",
+              "unknown",
+              "merged",
+              "duplicate"
+            ]
+          },
+          "local_mouse_id": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "duplicate_of_observation_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "unit_id",
+          "start_source_frame",
+          "end_source_frame_exclusive",
+          "status",
+          "local_mouse_id",
+          "duplicate_of_observation_id",
+          "evidence_ids",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "evidence_requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "request_kind": {
+            "type": "string",
+            "enum": [
+              "increase_temporal_density",
+              "extend_context",
+              "increase_spatial_detail",
+              "inspect_identity",
+              "add_global_view"
+            ]
+          },
+          "start_source_frame": {
+            "type": "integer"
+          },
+          "end_source_frame_exclusive": {
+            "type": "integer"
+          },
+          "desired_fps": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "roi_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "expected_benefit": {
+            "type": "string"
+          },
+          "resume_stage": {
+            "type": "string",
+            "enum": [
+              "behavior",
+              "refine",
+              "export"
+            ]
+          }
+        },
+        "required": [
+          "request_kind",
+          "start_source_frame",
+          "end_source_frame_exclusive",
+          "desired_fps",
+          "roi_id",
+          "reason",
+          "expected_benefit",
+          "resume_stage"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "uncertainty_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "request_id",
+    "input_revision",
+    "identity_scope_id",
+    "base_identity_revision",
+    "evidence_revision",
+    "decision",
+    "acknowledged_evidence_ids",
+    "assignments",
+    "evidence_requests",
+    "uncertainty_notes"
+  ],
+  "additionalProperties": false
+}

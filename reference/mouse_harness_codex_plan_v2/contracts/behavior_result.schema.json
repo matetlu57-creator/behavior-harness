@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/mouse-harness/behavior-result",
+  "type": "object",
+  "properties": {
+    "request_id": {
+      "type": "string"
+    },
+    "input_revision": {
+      "type": "string"
+    },
+    "identity_scope_id": {
+      "type": "string"
+    },
+    "identity_revision": {
+      "type": "string"
+    },
+    "evidence_revision": {
+      "type": "string"
+    },
+    "behavior_definition_version": {
+      "type": "string"
+    },
+    "target_behavior_id": {
+      "type": "string"
+    },
+    "decision": {
+      "type": "string",
+      "enum": [
+        "events",
+        "no_event_observed",
+        "needs_evidence",
+        "identity_issue",
+        "unresolved"
+      ]
+    },
+    "coverage_status": {
+      "type": "string",
+      "enum": [
+        "sufficient_for_requested_policy",
+        "insufficient"
+      ]
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "candidate_id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "provisional",
+              "resolved"
+            ]
+          },
+          "behavior_id": {
+            "type": "string"
+          },
+          "start_source_frame": {
+            "type": "integer"
+          },
+          "end_source_frame_exclusive": {
+            "type": "integer"
+          },
+          "onset_lower_source_frame": {
+            "type": "integer"
+          },
+          "onset_upper_source_frame": {
+            "type": "integer"
+          },
+          "offset_lower_source_frame": {
+            "type": "integer"
+          },
+          "offset_upper_source_frame": {
+            "type": "integer"
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "local_mouse_id": {
+                  "type": "integer"
+                },
+                "role_key": {
+                  "type": "string"
+                },
+                "role_name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "local_mouse_id",
+                "role_key",
+                "role_name"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "confidence_label": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ]
+          },
+          "visible_evidence_summary": {
+            "type": "string"
+          },
+          "confusable_behavior_notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "candidate_id",
+          "status",
+          "behavior_id",
+          "start_source_frame",
+          "end_source_frame_exclusive",
+          "onset_lower_source_frame",
+          "onset_upper_source_frame",
+          "offset_lower_source_frame",
+          "offset_upper_source_frame",
+          "participants",
+          "evidence_ids",
+          "confidence_label",
+          "visible_evidence_summary",
+          "confusable_behavior_notes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "evidence_requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "request_kind": {
+            "type": "string",
+            "enum": [
+              "increase_temporal_density",
+              "extend_context",
+              "increase_spatial_detail",
+              "inspect_identity",
+              "add_global_view"
+            ]
+          },
+          "start_source_frame": {
+            "type": "integer"
+          },
+          "end_source_frame_exclusive": {
+            "type": "integer"
+          },
+          "desired_fps": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "roi_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "expected_benefit": {
+            "type": "string"
+          },
+          "resume_stage": {
+            "type": "string",
+            "enum": [
+              "behavior",
+              "refine",
+              "export"
+            ]
+          }
+        },
+        "required": [
+          "request_kind",
+          "start_source_frame",
+          "end_source_frame_exclusive",
+          "desired_fps",
+          "roi_id",
+          "reason",
+          "expected_benefit",
+          "resume_stage"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "uncertainty_notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "request_id",
+    "input_revision",
+    "identity_scope_id",
+    "identity_revision",
+    "evidence_revision",
+    "behavior_definition_version",
+    "target_behavior_id",
+    "decision",
+    "coverage_status",
+    "events",
+    "evidence_requests",
+    "uncertainty_notes"
+  ],
+  "additionalProperties": false
+}

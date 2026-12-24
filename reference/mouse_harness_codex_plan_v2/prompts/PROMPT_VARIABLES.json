@@ -1,0 +1,31 @@
+{
+  "schema_version": "2.0",
+  "rendering": "strict_variable_replacement_no_eval",
+  "common_system": "prompts/00_system.txt",
+  "variables": {
+    "request_context_json": "请求/输入/身份/证据/行为版本和允许范围，由程序生成",
+    "evidence_manifest_json": "实际送入媒体的清单和映射，不代替实际媒体上传",
+    "observation_units_json": "可展开到原始observation_id的段及坐标证据",
+    "identity_anchors_json": "当前scope已验证锚点；无则空数组",
+    "identity_review_context_json": "冲突、旧映射与增量复核范围",
+    "behavior_definition_json": "用户保存的目标行为定义版本",
+    "confirmed_identity_json": "已提交身份映射和当前证据确认",
+    "kinematic_context_json": "原坐标运动上下文及缺失/不可信标记",
+    "event_review_context_json": "候选事件及本次精查问题"
+  },
+  "user_editable": [
+    "behavior_definition",
+    "stage_instructions",
+    "positive_examples",
+    "negative_examples",
+    "context_rules"
+  ],
+  "system_managed": [
+    "request_context_json",
+    "evidence_manifest_json",
+    "confirmed_identity_json",
+    "output_schema",
+    "budget_guards"
+  ],
+  "notes": "UI用字段卡片插入变量；缺变量在保存和发布前阻止，不要求新手手工修JSON。"
+}

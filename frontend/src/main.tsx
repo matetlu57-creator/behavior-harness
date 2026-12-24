@@ -1,0 +1,7 @@
+import { createRoot } from "react-dom/client";
+import App from "./App";
+import "./styles.css";
+import "./behavior-library.css";
+import "./workflow-simple.css";
+import "./workbench.css";
+createRoot(document.getElementById("root")!).render(<App />);

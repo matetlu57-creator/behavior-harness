@@ -1,0 +1,11 @@
+flowchart TD
+    U["用户修改 Prompt 和搭建 Workflow"] --> UI["中文工作台"]
+    UI --> C["配置校验与版本发布"]
+    C --> G["LangGraph 独立执行进程"]
+    G --> S["自定义 MouseBehaviorSDK"]
+    S --> API["模型 API"]
+    G --> V["抽帧与连续原视频裁剪"]
+    G <--> DB["身份 证据 事件 费用账本"]
+    API --> S
+    V --> O["视频及三种 JSON"]
+    DB --> UI

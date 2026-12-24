@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/mouse-harness/evidence-request",
+  "type": "object",
+  "properties": {
+    "request_kind": {
+      "type": "string",
+      "enum": [
+        "increase_temporal_density",
+        "extend_context",
+        "increase_spatial_detail",
+        "inspect_identity",
+        "add_global_view"
+      ]
+    },
+    "start_source_frame": {
+      "type": "integer"
+    },
+    "end_source_frame_exclusive": {
+      "type": "integer"
+    },
+    "desired_fps": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "roi_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "expected_benefit": {
+      "type": "string"
+    },
+    "resume_stage": {
+      "type": "string",
+      "enum": [
+        "behavior",
+        "refine",
+        "export"
+      ]
+    }
+  },
+  "required": [
+    "request_kind",
+    "start_source_frame",
+    "end_source_frame_exclusive",
+    "desired_fps",
+    "roi_id",
+    "reason",
+    "expected_benefit",
+    "resume_stage"
+  ],
+  "additionalProperties": false
+}

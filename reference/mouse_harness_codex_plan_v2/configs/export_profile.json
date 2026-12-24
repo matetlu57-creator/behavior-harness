@@ -1,0 +1,60 @@
+{
+  "schema_version": "2.0",
+  "adapter_status": "requires_consumer_binding",
+  "formats": [
+    "clip.mp4",
+    "annotation.json",
+    "metadata.json",
+    "tracks.json"
+  ],
+  "nominal_clip_duration_s": 5.0,
+  "same_behavior_spacing_s": 5.0,
+  "spacing_reference": "end_to_start",
+  "spacing_reference_status": "chosen_default_changeable_in_ui",
+  "spacing_applies_to_display_only": true,
+  "retain_all_events": true,
+  "source_edge_policy": "shift_window_then_allow_short_with_reason",
+  "long_event_policy": "keep_full_event_select_representative_display",
+  "spatial_crop": "full_frame",
+  "fixed_roi_only_for_legacy_export": true,
+  "frame_exact_reencode": true,
+  "continuous_original_frames": true,
+  "preserve_pts": true,
+  "rebase_output_pts_to_zero": true,
+  "preserve_inter_frame_deltas": true,
+  "all_retained_detections_identity_required": true,
+  "raw_source_id_is_identity_fallback": false,
+  "annotation": {
+    "confidence_type": "string",
+    "auto_confidence_value": null,
+    "auto_screening_status_value": null,
+    "manual_review_id_absence": null,
+    "range_semantics": "requires_consumer_binding",
+    "intended_range_semantics": "event_relative_to_export",
+    "frame_end": "inclusive",
+    "time_end": "exclusive_boundary"
+  },
+  "metadata": {
+    "schema_version": "1.0",
+    "coordinate_system": "clip_pixels",
+    "keypoint_order": "read_source_metadata",
+    "source_frame_end": "inclusive"
+  },
+  "tracks": {
+    "root": "array",
+    "local_track_id_type": "integer",
+    "frame_origin": 0,
+    "retain_empty_frame_records": true,
+    "fabricate_missing_coordinates": false,
+    "lineage": "preserve_verified_parent_mapping"
+  },
+  "human_reviewed_profile": {
+    "enabled_only_after_real_review": true,
+    "confidence": "human_confirmed",
+    "screening_status": "human_confirmed",
+    "requires_review": false,
+    "manual_review_id": "new_real_review_record"
+  },
+  "on_unbound_automatic_contract": "continue_internal_analysis_hold_compatible_auto_export",
+  "add_top_level_legacy_fields": false
+}

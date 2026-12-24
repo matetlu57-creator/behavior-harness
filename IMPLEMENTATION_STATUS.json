@@ -1,0 +1,377 @@
+{
+  "version": "0.1.0",
+  "scope": "conversation_identity_first_with_per_plan_authorization",
+  "shell_implemented": true,
+  "full_spec_implemented": false,
+  "live_enabled": false,
+  "real_api_tested": true,
+  "standalone_api_probe": {
+    "date": "2026-10-24",
+    "scope": "text_and_synthetic_image_requests",
+    "text_generation": "passed",
+    "image_transport": "passed",
+    "all_strict_image_cases_passed": false,
+    "application_api_integrated": false,
+    "evidence_document": "docs/PROVIDER_PROBE.md"
+  },
+  "real_video_tested": true,
+  "windows_tested": true,
+  "ubuntu_tested": false,
+  "phases": [
+    {
+      "id": "P0",
+      "status": "partial",
+      "note": "参考契约与输入结构检查；缺真实视频和消费者"
+    },
+    {
+      "id": "P1",
+      "status": "partial",
+      "note": "本地API、SQLite、独立演练worker；非完整生产账本"
+    },
+    {
+      "id": "P2",
+      "status": "partial",
+      "note": "源CFR核验、分块证据/采样、候选裁剪及原帧映射已接；ROI与动态补证未完成"
+    },
+    {
+      "id": "P3",
+      "status": "partial",
+      "note": "对话候选适配器、预算预留与用量结算已接；新链路真实模型验收未运行，非完整P3"
+    },
+    {
+      "id": "P4",
+      "status": "partial",
+      "note": "真实LangGraph离线执行、用户图编译、完整提示词编辑和持久人工确认已实现；SDK及真实供应商验收待授权"
+    },
+    {
+      "id": "P5",
+      "status": "partial",
+      "note": "默认对话上传/计划/进度/真实候选预览下载；完整身份与人审界面未完成"
+    },
+    {
+      "id": "P6",
+      "status": "partial",
+      "note": "真实模型候选四文件在20秒试运行验收；完整旧消费者适配未验收"
+    },
+    {
+      "id": "P7",
+      "status": "partial",
+      "note": "旧测试及新增LangGraph离线故障回归；最终完整结果见迁移收据，不代表科学准确率"
+    },
+    {
+      "id": "P8",
+      "status": "partial",
+      "note": "Windows入口；Ubuntu待实测"
+    }
+  ],
+  "evidence_paths": [
+    "artifacts/acceptance/quality.json",
+    "artifacts/acceptance/pytest.xml",
+    "artifacts/acceptance/ui/",
+    "artifacts/acceptance/ui_20261026/browser_acceptance.json",
+    "outputs/import_preflight_20261026/read_only_source_inspection.json",
+    "artifacts/acceptance/export_gcs_ui_20261026/",
+    "artifacts/gcs_video_probe_20261026/synthetic_video_gcs_v1_continuation.json",
+    "artifacts/acceptance/conversation_20261026/real_acceptance.json",
+    "artifacts/acceptance/v1beta1_workflow_20261026/",
+    "artifacts/acceptance/identity_workflow_20261027"
+  ],
+  "known_limitations": [
+    "无逐轮范围与预算确认的自动派发关闭；完整身份修复尚未实现",
+    "本次仅真实素材前20秒完成候选链路；全视频/其他类别准确率未验收",
+    "旧消费者字段与角色映射未验收",
+    "手动片段每次最多3000帧且不含音轨",
+    "首次完整源CFR核验每子进程最多600秒，编码和片段核验每子进程180秒；同轮匹配哈希可复用源核验",
+    "Ubuntu未实测",
+    "本次仅真实素材前20秒完成候选链路；全视频/其他类别准确率未验收"
+  ],
+  "vertex_cloud_setup": {
+    "date": "2026-10-26",
+    "provider": "vertex_ai",
+    "project_id": "example-harness-project",
+    "model": "gemini-3.8-flash",
+    "location": "global",
+    "user_adc_authenticated": true,
+    "billing_enabled": true,
+    "vertex_api_enabled": true,
+    "text_probe": "passed",
+    "synthetic_image_probe": "passed",
+    "generation_calls": 2,
+    "estimated_usage_cost_usd": 0.001725,
+    "credit_balance_verified": false,
+    "credit_application_verified": false,
+    "application_api_integrated": false,
+    "evidence_document": "docs/VERTEX_SETUP.md"
+  },
+  "behavior_catalog": {
+    "date": "2026-10-26",
+    "template_count": 8,
+    "new_requested_behaviors": 7,
+    "definition_status": "operational_drafts_require_experiment_calibration",
+    "single_target_per_job": true,
+    "automatic_publication": false,
+    "custom_behavior_types": true,
+    "saved_types_reselectable": true,
+    "participant_count_bounds": true,
+    "editable_roles": false,
+    "manual_role_settings": false,
+    "behavior_specific_prompt_count": 16,
+    "behavior_specific_prompt_editing": true,
+    "default_clip_duration_seconds": true,
+    "biological_identity_validated": false,
+    "evidence_document": "docs/CUSTOM_BEHAVIOR_20261026.md"
+  },
+  "input_import": {
+    "date": "2026-10-26",
+    "raw_video_upload": true,
+    "yolo_pose_json": true,
+    "legacy_json": true,
+    "tracks_streaming": true,
+    "tracks_limit_mib": 256,
+    "metadata_limit_mib": 32,
+    "video_limit_gib": 8,
+    "real_source_file_hash_check": true,
+    "real_media_decode_or_pts_verified": false,
+    "real_material_registered_to_app": false,
+    "evidence_document": "docs/UI_BEHAVIOR_IMPORT_20261026.md"
+  },
+  "media_validation": {
+    "date": "2026-10-26",
+    "scope": "reference_probe_and_synthetic_export_only",
+    "reference_video_probe": "metadata_fps_mismatch_detected",
+    "synthetic_export": "passed",
+    "biological_behavior_validated": false,
+    "full_application_video_analysis": false,
+    "evidence_document": "docs/FILE_EXPORT_GCS_20261026.md",
+    "historical_evidence_scope": true
+  },
+  "manual_clip_export": {
+    "files": [
+      "annotation.json",
+      "metadata.json",
+      "tracks.json",
+      "clip.mp4"
+    ],
+    "review_status": "manual_unreviewed",
+    "model_analysis": false,
+    "max_frames": 3000,
+    "audio_policy": "video_only_no_audio",
+    "source_files_unchanged": true,
+    "browser_download_and_decode_qa": "passed",
+    "selection_modes": [
+      "seconds",
+      "frames"
+    ],
+    "participant_count_basis": "unique_selected_visual_track_ids_unreviewed",
+    "published_behavior_snapshot": true,
+    "requested_and_actual_time_intervals": true,
+    "custom_behavior_browser_qa": "passed",
+    "custom_behavior_evidence_document": "docs/CUSTOM_BEHAVIOR_20261026.md",
+    "participant_selection": "visual_ids_only_no_manual_role_assignment",
+    "legacy_role_api_preserved": true
+  },
+  "prompt_composition": {
+    "version": "2026-10-26.1",
+    "concrete_definition_binding": true,
+    "editor_and_published_previews": true,
+    "selected_behavior_only": true,
+    "new_job_guidance_and_hashes_frozen": true,
+    "evidence_context_ready": false,
+    "provider_called_by_preview": false,
+    "recognition_accuracy_validated": false,
+    "evidence_document": "docs/BEHAVIOR_PROMPTS_20261026.md"
+  },
+  "private_file_transport": {
+    "date": "2026-10-26",
+    "route": "vertex_gcs_file_uri",
+    "project_id": "example-harness-project",
+    "model": "gemini-3.8-flash",
+    "private_bucket_verified": true,
+    "synthetic_video_test": "passed",
+    "uploads": 1,
+    "generation_calls": 1,
+    "estimated_model_usage_usd": 0.0007005,
+    "credit_application_verified": false,
+    "research_material_uploaded": false,
+    "application_live_analysis_enabled": false,
+    "evidence_document": "docs/FILE_EXPORT_GCS_20261026.md",
+    "historical_synthetic_probe_only": true
+  },
+  "live_enabled_semantics": "automatic_unconfirmed_live_dispatch_disabled; legacy jobs remain mock",
+  "conversation_analysis": {
+    "date": "2026-10-26",
+    "implemented": true,
+    "default_entry": "chat",
+    "input_files": [
+      "original video",
+      "tracks.json",
+      "metadata.json"
+    ],
+    "output_files_per_candidate": [
+      "annotation.json",
+      "metadata.json",
+      "tracks.json",
+      "clip.mp4"
+    ],
+    "transport": "vertex_ai_private_gcs_file_uri",
+    "per_plan_authorization_required": true,
+    "provider_adapter_integrated": true,
+    "real_model_acceptance": "passed_bounded_real_20s_one_generation_three_unreviewed_chasing_candidates",
+    "software_injected_transport_tests": "passed",
+    "new_cloud_generation_calls": 1,
+    "research_material_uploaded": true,
+    "identity_semantics": "unverified_visual_track_id",
+    "biological_behavior_validated": false,
+    "independent_refine_loop": false,
+    "evidence_document": "docs/CONVERSATION_ACCEPTANCE_20261026.md",
+    "browser_software_qa": "passed_upload_chat_plan_download_refresh_video_decode",
+    "source_validation": "first_source_audit_up_to_600_seconds_per_subprocess_then_run_local_sha_bound_reuse",
+    "media_upload_dispatches": 2,
+    "source_files_unchanged": true,
+    "estimated_model_usage_usd": 0.198759,
+    "reserved_usd": 0.0,
+    "actual_cloud_bill_or_credit_application_verified": false,
+    "real_source_scope_seconds": [
+      0,
+      20
+    ],
+    "verified_artifacts": 3,
+    "real_model_run_id": "aa2dcc24c4754b22895511d4edc763c2",
+    "new_plan_provider_profile": {
+      "api_version": "v1beta1",
+      "media_processing": "AGENTIC",
+      "model": "gemini-3.8-flash",
+      "historical_runs_unchanged": true
+    },
+    "new_plan_contract": "identity_first_v1",
+    "prior_candidate_test_identity_semantics": "unverified_visual_track_id",
+    "new_plan_identity_semantics": "ai_reviewed_local_identity"
+  },
+  "v1beta1_workflow_update": {
+    "configured": true,
+    "new_plan_api_version": "v1beta1",
+    "new_plan_video_mode": "AGENTIC",
+    "count_tokens_strategy": "separate_static_baseline_estimate",
+    "tool_input_tokens_accounted": true,
+    "opaque_response_context_preserved": true,
+    "automatic_cross_scope_context_replay": false,
+    "application_multi_turn_refine_implemented": false,
+    "ai_identity_repair_implemented": false,
+    "identity_revision_gate_implemented": false,
+    "target_and_actual_workflow_displayed_separately": true,
+    "prior_real_results_not_relabelled": true,
+    "new_real_generation_calls": 0,
+    "new_real_upload_calls": 0,
+    "native_agentic_cloud_acceptance": "not_run_this_update",
+    "evidence_document": "docs/HARNESS_WORKFLOW.md"
+  },
+  "identity_first_workflow": {
+    "date": "2026-10-27",
+    "implemented": true,
+    "workflow_version": "identity_first_v1",
+    "stages": [
+      "identity_repair",
+      "identity_review_fresh_context",
+      "program_validated_identity_commit",
+      "behavior_detect",
+      "event_refine",
+      "deterministic_four_file_export"
+    ],
+    "prompts_in_system_instruction": true,
+    "prompt_pack_frozen_per_plan": true,
+    "task_memory": "immutable_run_and_evidence_scoped_application_facts",
+    "context": "exact_opaque_parts_with_bounded_stage_continuation",
+    "model_tools": [
+      "read_tracks",
+      "read_task_memory",
+      "request_evidence"
+    ],
+    "controller_tools": [
+      "prepare_evidence",
+      "commit_identity",
+      "export_files"
+    ],
+    "paid_call_ledger": "harness_calls_additive_to_legacy",
+    "limits": {
+      "calls_per_chunk": 8,
+      "supplementary_rounds": 1,
+      "context_bytes": 1500000,
+      "model_read_timeout_seconds": 300
+    },
+    "identity_semantics": "ai_reviewed_program_validated_local_not_biological_or_human",
+    "export_profile": "harness_local_identity_v1",
+    "software_validation": "synthetic_media_injected_provider_real_ffmpeg",
+    "live_acceptance": "not_run_new_scope_budget_confirmation_required",
+    "real_calls_this_update": 0,
+    "real_uploads_this_update": 0,
+    "codex_personal_memory_modified": false,
+    "automatic_retry": false,
+    "automatic_model_stage_resume": false,
+    "evidence_document": "docs/HARNESS_WORKFLOW.md"
+  },
+  "langgraph_offline_migration": {
+    "contract": "langgraph_offline_v1",
+    "engine": "LangGraph StateGraph",
+    "langgraph_version": "1.2.18",
+    "sqlite_checkpointer_version": "3.1.2",
+    "editable_executable_graph": true,
+    "editable_system_prompt_pack": true,
+    "durable_human_interrupt": true,
+    "source": "server_generated_synthetic_fixture_only",
+    "external_model_calls": 0,
+    "cloud_uploads": 0,
+    "model_sdk_accepted": false,
+    "single_analysis_worker": true,
+    "legacy_cloud_dispatch_paused_by_default": true,
+    "evidence_document": "docs/LANGGRAPH_OFFLINE_ACCEPTANCE_20261027.md",
+    "receipts": "artifacts/langgraph_migration/20261027_v1/",
+    "acceptance": {
+      "full_test_cases": 389,
+      "new_langgraph_cases": 19,
+      "passed": true,
+      "frontend_geometry_followup": "passed_8_visible_nodes_8_edges",
+      "browser_screenshot_available": false,
+      "receipts": "artifacts/langgraph_migration/20261027_v1/validation_summary.json"
+    }
+  },
+  "batch_processing": {
+    "version": "vertex_batch_plan_v1",
+    "implemented": "offline_integrated",
+    "execution_engine": "langgraph",
+    "transport": "vertex_batch_fixture_v1",
+    "upload": "per_directory_triplets_via_existing_local_upload",
+    "sample_acceptance": "user_manual_review_before_scale",
+    "cloud_route": "vertex_batch_gcs",
+    "cloud_execution_enabled": false,
+    "combined_agentic_batch_verified": false,
+    "real_model_calls": 0,
+    "cloud_uploads": 0,
+    "model_cost_usd": 0,
+    "offline_test_cases": 32,
+    "frontend_grouping_cases": 10,
+    "sample_fixture_approvals_cannot_authorize_real_runs": true,
+    "docs": [
+      "docs/BATCH_PROCESSING_20261029.md",
+      "docs/adr/0005-vertex-batch-and-sample-acceptance.md"
+    ],
+    "evidence_root": "artifacts/batch_processing/20261029_v1",
+    "limitations": [
+      "Real batch upload, polling, provider output binding and budget settlement not enabled or accepted.",
+      "No behavior/identity/crop accuracy evaluation was performed.",
+      "Local batch size 1000; no thousand-video performance benchmark."
+    ],
+    "acceptance": {
+      "pytest_total": 421,
+      "new_batch_tests": 32,
+      "browser_directory_upload_groups": 2,
+      "sample_groups": 2,
+      "remaining_groups": 1,
+      "offline_batch_jobs": 8,
+      "simulated_generations": 12,
+      "four_file_packages": 6,
+      "cloud_calls": 0,
+      "model_usd": 0,
+      "screenshots_available": true
+    }
+  }
+}

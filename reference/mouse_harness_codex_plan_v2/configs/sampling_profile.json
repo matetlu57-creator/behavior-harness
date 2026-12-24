@@ -1,0 +1,54 @@
+{
+  "schema_version": "2.0",
+  "policy": "application_adaptive",
+  "preset_status": "engineering_starting_point_not_validated_accuracy",
+  "baseline_timeline_coverage": true,
+  "uncertain_candidates_always_retained": true,
+  "candidate_audit_fraction": 0.05,
+  "audit_fraction_status": "initial_example_requires_validation",
+  "mark_unassessed_negative": false,
+  "levels": [
+    {
+      "id": "overview",
+      "label": "概览",
+      "fps": 1,
+      "media": "native_video_static",
+      "resolution": "low",
+      "negative_for_fast_events_allowed": false
+    },
+    {
+      "id": "general",
+      "label": "一般确认",
+      "fps": 5,
+      "media": "image_sequence",
+      "resolution": "medium",
+      "negative_for_fast_events_allowed": false
+    },
+    {
+      "id": "fast",
+      "label": "快速交互",
+      "fps": 10,
+      "media": "image_sequence",
+      "resolution": "medium",
+      "negative_for_fast_events_allowed": false
+    },
+    {
+      "id": "boundary",
+      "label": "局部边界精查",
+      "fps": 30,
+      "media": "image_sequence",
+      "resolution": "high_roi_with_global_context",
+      "negative_for_fast_events_allowed": false
+    }
+  ],
+  "max_images_per_request_initial": 48,
+  "count_all_image_parts_including_roi_global_and_anchors": true,
+  "max_images_is_application_limit_not_provider_claim": true,
+  "clamp_image_sampling_to_source_rate": true,
+  "frame_interpolation": false,
+  "new_frame_or_roi_requires_identity_ack": true,
+  "same_time_range_is_not_identity_ack": true,
+  "native_video_internal_frame_visibility": "not_assumed_auditable",
+  "include_source_pts_for_images": true,
+  "notes": "低密度概览也必须先走身份范围确认再用于正式行为判断；仅作计划的本地几何线索不构成模型行为结论。图片数超限则分包保留连续时间和共享锚点，不能静默丢帧。"
+}

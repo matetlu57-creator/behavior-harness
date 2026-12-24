@@ -1,0 +1,22 @@
+{
+  "example_only": true,
+  "input_revision": "input-synthetic-demo-v1",
+  "identity_scope_id": "scope-synthetic-demo-01",
+  "identity_revision": "identity-demo-v1",
+  "evidence_revision": "evidence-synthetic-demo-v1",
+  "accepted_identity_request_id": "req-demo-id-001",
+  "required_evidence_ids": [
+    "img-demo-001",
+    "img-demo-002",
+    "img-demo-003",
+    "img-demo-004"
+  ],
+  "confirmed_evidence_ids": [
+    "img-demo-001",
+    "img-demo-002",
+    "img-demo-003",
+    "img-demo-004"
+  ],
+  "group_complete": true,
+  "notes": "模拟程序提交后的确认记录，仅用于交叉引用检查。"
+}

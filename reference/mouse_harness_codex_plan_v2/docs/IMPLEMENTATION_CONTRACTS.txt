@@ -1,0 +1,148 @@
+开发接口与数据存储补充规格
+版本 2.0  日期 2026-10-24
+本文规定需要由 Codex 实现的接口，不表示当前方案包已有运行服务。
+
+一 配置权威与开发顺序
+所有业务要求以 TECHNICAL_SPEC.txt 和机器配置的显式不变量为准；CODEX_EXECUTION_PLAN.txt 给出执行顺序。
+本包配置使用 configs/*.json、workflows/*.json。旧 workflow.yaml 只作历史参考，不能直接运行；旧文件不在当前包时无需寻找或复制旧执行器。
+P0 盘点与契约；P1 持久后端和worker；P2 媒体映射；P3 SDK和费用；P4 身份行为图；P5 中文UI；P6 导出；P7 故障和实测；P8 发布。
+界面布局可以提前并行制作，但 P5 必须连接真实后端；开发状态不能用静态画面冒充。
+
+二 后端控制接口
+建议统一 /api/v1 前缀，以 Pydantic 定义输入输出，并向前端生成类型。
+接口内部命名可适应已有项目，但下面的能力必须存在。
+
+GET /health：API进程、worker心跳、数据库迁移、FFmpeg状态；不返回密钥。
+POST /projects：创建项目，指定模式 mock/live 和数据目录。
+POST /projects/{id}/inputs：注册视频与推理文件，返回导入任务和校验状态。
+GET /projects/{id}/inputs/report：实际帧数、字段、坐标、来源、缺失项和兼容性报告。
+POST /provider/settings：保存本机凭据与模型设置；日志脱敏，不回显完整key。
+POST /provider/probe：先本地字段和账户元数据检查，再在用户启用且已预留预算时执行小额在线探测；正式任务才要求探测通过，避免启动循环。
+GET /provider/capabilities：返回带日期、SDK/API版本的已验证能力，未验证项显式标记。
+GET/POST /prompts：列出提示词及保存新草稿；变量检查失败返回具体缺少字段。
+POST /prompts/{id}/versions：发布不可变版本；GET版本差异和历史。
+POST /workflows/validate：验证白名单节点、参数、类型、路由、预算和身份前置。
+POST /workflows/{id}/versions：发布工作流快照，同时保存画布布局和执行语义。
+POST /jobs：选择输入、行为、Prompt/Workflow/模型/预算版本，创建任务。
+POST /jobs/{id}/pause：停止新派发，不承诺撤销云端在途费用。
+POST /jobs/{id}/resume：协调未知请求和版本状态，再继续合法步骤。
+POST /jobs/{id}/cancel：终止后续派发，保留已完成结果和审计。
+GET /jobs/{id}：真实任务状态、覆盖、费用、当前节点与待外部条件。
+GET /jobs/{id}/events：游标分页，不能把整段视频所有逐帧记录返回前端。
+GET /jobs/{id}/progress：SSE 或可恢复轮询；具有递增事件序号。
+GET /evidence/{id}：返回证据元数据；媒体另走受控文件或Range接口。
+GET /media/{id}/frame：按原始帧索引精确取图，区别于浏览器近似seek。
+POST /events/{id}/review：记录真实用户确认或修订，绑定输入/身份/事件版本。
+POST /events/{id}/export/preflight：返回范围、身份覆盖、消费者profile和费用是否满足。
+POST /events/{id}/export：提交导出作业；通过校验才原子发布。
+GET /exports/{id}：正式产物与验证状态；不可下载半写入目录为正式结果。
+POST /projects/{id}/diagnostics：输出脱敏诊断包，默认不含Key和原始视频。
+
+所有变更接口使用 request_id 或 Idempotency-Key、预期版本和项目边界检查。
+状态码和错误响应统一：error_code、中文message、affected_scope、retryable、suggested_action、trace_id。
+不能把未绑定消费者、缺素材和预算不足都返回500。明确区分依赖未就绪、输入不合法与内部错误。
+
+三 必要内部实体与唯一性约束
+projects：project_id、模式、数据目录、创建时间。
+input_revisions：input_revision、文件哈希清单、导入器版本、只读源位置。
+source_frames：video_id、source_frame、PTS、time_base、duration；(video_id,source_frame)唯一。
+observations：observation_id、input_revision、source_frame、detection_index、raw_track_id、框、七点、质量标记。
+observation_units：unit_id、input_revision、明确成员索引及其hash；分段不能隐藏成员缺失或身份跳变。
+evidence：evidence_id、内容hash、源映射、ROI和变换、媒体状态。
+evidence_manifests：evidence_revision、ordered evidence引用、manifest_hash、输入版本。
+identity_scopes：scope_id、分析范围、锚点和局部ID空间。
+identity_revisions：scope_id、revision、base_revision、输入版本、补丁hash、提交记录。
+identity_assignments：identity_revision、observation_id、局部ID或unknown/merged/duplicate；有效赋值唯一。
+identity_evidence_acks：scope_id、identity_revision、evidence_revision、input_revision、通过的请求引用。
+evidence_request_groups：group_id、全部required_evidence_ids、packet_id集合、已成功packet和待定原因；确认范围记录实际证据ID集合，不能只记录时间。
+behavior_definitions：类别ID、内容、版本、用户编辑记录。
+prompt_versions/workflow_versions：不可变内容hash、草稿来源和发布日期。
+jobs/scopes：任务快照、范围队列、状态、租约、pending_stage、累计补证/调用计数。
+model_requests：logical_request_id、attempt_id、fingerprint、发送状态、供应商ID、脱敏请求、响应位置。
+usage_records：attempt_id、原始usage、已归一化计费类别、实际/估计标记；结算只执行一次。
+budget_reservations：attempt_id、预留金额、状态、结算金额和来源；预留/扣减短事务原子执行。
+behavior_events：事件ID、目标类别、参与者、身份/证据版本、范围、不确定性、有效/过期状态。
+coverage_intervals：任务范围、阶段、采样策略、证据等级、未知原因；汇总按区间并集避免重叠重复。
+reviews：真实审核动作、对象版本、用户标识、时间和变更；旧审核不能自动覆盖新身份版本。
+exports：事件引用、展示范围、导出版本、临时/正式路径、契约版本、检查状态和hash。
+audit_log：不可变操作事件，包含谁/哪个任务在何时改变了哪个业务版本。
+
+业务SQLite与checkpoint库不是一个跨库原子事务。业务提交记录是副作用事实来源；checkpoint重放时先查事实再执行。
+首版限制单worker，任务claim有租约与心跳；API与worker的写事务短小、失败重试有限。
+数据库迁移有版本并备份；媒体不存BLOB；关键点按窗流式读取，避免每个checkpoint复制全量轨迹。
+
+四 模型调用前后契约
+调用前：
+1. 解析固定运行版本，核验账户能力、文件存在和上传状态。
+2. 以严格变量替换拼接系统Prompt与阶段Prompt，缺变量即失败；不使用eval。
+3. 验证实际媒体与manifest内容一致，顺序、哈希、ROI、时间范围完整。
+4. 若为行为节点，验证当前身份与证据确认；若为复核，验证base版本。
+5. 生成指纹：供应商/API模式/模型/参数/Prompt/Schema/行为定义/输入/有序媒体/身份依赖。
+6. 查找有效缓存；缓存命中可以复用结果，不能声称重复发送媒体免费。
+7. 估计输入与预留输出上界，写attempt及原子预算预留。预算不足进入待处理。
+8. 每次实际HTTP推理尝试由统一策略计数；关闭或纳入SDK内部自动续写、工具调用与重试。
+
+调用后：
+1. 原始响应与供应商请求ID先落盘，防止进程故障后丢结果。
+2. 归一化usage并保留原字段；未知计费类别显式标记，不静默按0收费。按锁定API核对prompt中的cached子集和candidates/thoughts之间的关系，不能使用total_tokens重复加总各类别。
+3. 检查状态/finish_reason/拒绝/截断/空响应，然后解析JSON和本地Schema。
+4. 执行业务校验；非法结果只有在预算与轮次允许时才进行一次明确修复调用。
+5. 按expected base版本提交或拒绝旧响应，更新身份ack/事件结果。
+6. 事务结算；重复收到同一attempt结果不重复扣费。身份变更触发依赖失效与重算计划。
+
+五 图编译与恢复语义
+default.workflow.json描述单个identity_scope的执行。外层持久队列枚举全视频窗口，汇总事件与覆盖。
+节点outcome使用注册表枚举；不能把自由文本直接作为下一个函数名。
+每个模型节点的服务层wrapper强制预算和版本门控，用户图中缺少检查节点也无法绕过。
+用户普通连线禁止任意无界环；系统提供的补证/复核块使用固定退出规则。
+pending_stage由控制器保存，表示补证完成后要恢复behavior/refine/export哪个阶段。模型的resume_stage只是建议，不能覆盖控制器的原始continuation。身份子流程请求更多证据时仍保留原返回点；不存在名为identity的resume_dispatch出口。身份映射改变时旧行为无效，强制回行为复核；仅新增证据确认且映射未变才可恢复原阶段。
+新增证据后只要原帧/ROI/观测/内容hash变化，就先运行identity_guard并调用身份API确认；时间范围不变不是例外。
+恢复已有响应与新发请求分开。已落盘但尚未校验的响应先校验提交；不得将“恢复节点”直接实现为重新发送API。
+计数器写在业务scope上，重启、换节点和修改图布局均不得清零。
+window_done不自动表示所有原始帧都被模型看见；scope_pending和export_pending保留清晰原因。
+
+behavior_validate确定路由优先级：
+1. 结构/版本/引用非法：拒绝结果，按有限修复策略处理；不进入成功路由。
+2. identity_issue或实际身份确认失效：返回身份阶段。
+3. decision=unresolved：保留未决，不能因同时有events数组就导出。
+4. 有provisional事件、有效evidence_requests、decision=needs_evidence或coverage不足：有合法补证请求则needs_evidence，否则unresolved；不得进入resolved。
+5. decision=events且至少一个事件，所有事件resolved、coverage充分、无补证请求、请求组完整：才返回resolved。
+6. decision=no_event_observed且events为空、coverage对当前策略充分：经目标行为校准的阴性策略返回reviewed_no_event；仅概览而不能排除短行为则reviewed_limited。
+7. 其他组合视为矛盾/不完整响应，有限修复或未决。
+reviewed_limited可以完成该轮低密度审查，但覆盖状态为screened_limited，不能当可靠negative或宣称逐帧无事件。任务汇总保留局限和未精查范围。
+
+分包提交规则：
+同一逻辑evidence_revision先冻结全部必需媒体ID和观测集，分包各有request_id、packet_id、实际evidence_ids与payload_hash。
+每包身份结果明确acknowledged_evidence_ids；结果不能声称确认没发给它的媒体。
+身份提案先进入草稿区，所有必需包齐备、共享锚点一致、覆盖/唯一性无冲突后，原子提交一次identity_revision及整体ack。
+如果后包改动已确认的身份假设，回到受影响包复核，不能把旧ack自动嫁接到新映射。部分包失败保留group未决。
+行为入口等待身份组完整确认。行为分包先暂存，组级校验所有必需包及跨包连续性后才路由最终结果。
+跨包共享锚点和上下文计入图片、token和调用预算；只重试缺失/失效的包，不能因整组未完成无限重发成功包。
+
+导出集合与交集规则：
+保留的检测集合先由输入版本、展示范围及已声明ROI规则确定；identity unknown/merged不是静默删除检测的条件。
+合法duplicate去重须保留指向主观测的记录。用户调整分析ROI或修订检测来源产生新版本，并重新验证相关身份。
+annotation若表达事件本体，则局部范围 = intersection(event_range,export_range) - export_start；空交集不导出该事件。
+例如event=[100,400)、export=[200,350)，局部为[0,150)，legacy包含终帧为0..149。完整事件时长仍是300源帧。
+输出PTS以首个导出帧重置为0，同时保留源帧间真实时间差；tracks.time和annotation.time_range使用同一片段局部原点。绝对源PTS、source.start_time/end_time及上级original_clip_time各保留自己的坐标系，不混用。对VFR不使用一个平均fps替代真实时间映射。
+
+六 图像证据与动态采样
+静态video可用于受控概览，但它的内部逐帧采样不视作可审计事实。边界与身份关键判断使用实际图片和sample_id。
+从视频提取图片时保留真实PTS；不把帧率调慢后的播放时间当原时间。
+大量鼠群可先保留全景，再对候选局部补高分辨率；画面只保留必要框与骨架，不用杂乱数字遮挡动作。high_roi_with_global_context是应用档位，先展开为实际全景、ROI和共享锚点；48张应用上限统计所有实际图片部件，不按原帧数少算。
+稳定身份标签只在修复后绘制；修复前的旧编号必须明确标为源编号，避免模型把它当真值。
+ROI、分辨率、时间密度分别调整。same frame同一内容重复编码能否复用要由内容与参数判断，不能按文件名近似缓存。
+每scope默认8次模型调用与最多3轮精查都是上限，先达到哪个就停止；分包、身份、行为和重试都计入。10秒全窗10fps可能需要3包，不应承诺8次内必然完成。优先请求有用的短疑点范围；不足则保留未决，参数可在界面调整并受总预算约束。
+V1只做已有观测的身份修复；检测不到的动物不能靠身份SDK创造框。需要后续SAM或检测补救时作为独立新观测来源，再走身份确认。
+
+七 模型性能验收和冻结
+基线实验A是原生SDK请求，B是新SDK/图节点通过同一适配器构建的请求。对比结构化实际payload和媒体hash，不比较界面字段名称。
+记录随机性与重复运行，不用单个样例差异证明框架优劣。
+流程实验在固定模型和预算下比较不同补证策略。训练/提示词调参样本与测试样本按原视频场次隔离。
+指标中必须有候选之外漏检、短事件召回、身份一致、角色、边界、覆盖、费用。不得从未处理区间的分母里删掉困难案例。
+具体合格阈值在真实评估前写入evaluation_protocol并冻结；模型自报confidence不替代人工真值。
+
+八 当前方案包的真实完成状态
+本包只有开发规格、配置模板、Prompt、Schema、样例和离线一致性检查器。
+不包含已实现的FastAPI应用、LangGraph编译器、实时模型调用、ReactFlow界面或应用启动器。
+Codex必须按执行计划实现这些模块并实际测试；不应把本包的规范校验PASS宣称为软件验收PASS。
